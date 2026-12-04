@@ -10,10 +10,8 @@
      opacity:0 безусловно, и при любом сбое page.js/home.js (сеть,
      блокировщик, ошибка в скрипте) страница оставалась пустой навсегда. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whoopy — the second brain of a company</title>
-<meta name="description" content="A second brain is the control centre of a company. We built the first one for ourselves — Whoopy has been run by it since June 2026.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Whoopy — the Auri platform for teams</title>
+<meta name="description" content="Each specialist has a role, project files and a record of your feedback. We’re building Auri and already use it for our own projects at Whoopy.">
 <!-- Onest подрезан до двух весов: 300 и 600 были подключены, но в вёрстке
      нигде не используются — только 400 и 500. Плюс заведён PT Mono.
      Служебный моноширинный до этого был системным (ui-monospace → SF Mono
@@ -22,117 +20,70 @@
      чужой машине эта строка набиралась бы неизвестно чем. PT Mono — тот же
      дом, что Onest по духу (ParaType, кириллица спроектирована, а не
      дорисована), один вес, 16 КБ на оба алфавита. -->
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../home.css">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../platform.css">
 </head>
-<body>
+<body class="platform-home"><div role="note" lang="en" style="box-sizing:border-box;padding:12px 18px;background:#fff3ce;color:#3d3213;font:14px/1.4 system-ui,sans-serif;text-align:center">Earlier English edition · not updated to match the Russian preview.</div>
 
 <!-- ── Плашка ───────────────────────────────────────────── -->
-<div class="bar" id="bar">
-  <div class="bar-in">
-    <a class="brand" href="#top">Whoopy</a>
-
-    <nav class="nav">
-      <a class="lang" href="../index.html" hreflang="ru" lang="ru">RU</a>
-      <!-- ⚠️ href подставить: прямая ссылка на Сашу -->
-      <a class="write" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Get in touch</a>
+<a class="platform-skip" href="#top">Skip to content</a>
+<header class="platform-mast">
+  <div class="platform-inner">
+    <a class="platform-wordmark" href="index.html">Whoopy</a>
+    <nav aria-label="Navigation">
+      <a href="auri.html">Auri</a>
+      <a href="../index.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="mast-contact" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Discuss a project <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
-</div>
+</header>
 
 <!-- ── Оглавление точками ───────────────────────────────── -->
 <nav class="dots" id="dots">
-  <a href="#top" data-t="Start"></a>
-  <a href="#made" data-t="What we built"></a>
-  <a href="#social" data-t="Where we are"></a>
-  <a href="#clients" data-t="Who we built for"></a>
-  <a href="#about" data-t="What we do"></a>
-  <a href="#write" data-t="Get in touch"></a>
+  <a href="#top" data-t="Start" aria-label="Start"></a>
+  <a href="#made" data-t="Inside Whoopy" aria-label="Inside Whoopy"></a>
+  <a href="#social" data-t="Where we are" aria-label="Where we are"></a>
+  <a href="#clients" data-t="Who we built for" aria-label="Who we built for"></a>
+  <a href="#about" data-t="What we do" aria-label="What we do"></a>
+  <a href="#write" data-t="Get in touch" aria-label="Get in touch"></a>
 </nav>
 
 <!-- ── Первый экран ─────────────────────────────────────── -->
-<header class="hero" id="top">
-  <div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
-  <h1>This company<br><span class="lockline">is run by <span class="swap" id="swap" data-words="a second brain|AI"><span class="hold">a second brain</span><span class="live" id="swapLive">a second brain</span></span></span></h1>
-  <!-- Вторая фраза была «У Whoopy он ведёт в том числе эту страницу».
-       Снята 03.08.2026: та же болезнь, что и остальные отсылки, — страница
-       говорит про саму себя. Здесь это к тому же самая слабая позиция:
-       человек на первом экране ещё не знает, что мы предлагаем, а мы уже
-       тратим половину подзаголовка на факт о сайте. -->
-  <p class="lead">A second brain is the control centre of a company: memory, tasks, projects, departments.</p>
-  <div class="scroll-hint"></div>
+<header class="platform-inner platform-hero" id="top" tabindex="-1">
+  <div>
+    <p class="platform-kicker">The Auri platform</p>
+    <h1>AI specialists<br><em>for your team</em></h1>
+    <p class="platform-intro">Each specialist has a role, project files and a record of your feedback. We’re building Auri and already use it for our own projects at Whoopy.</p>
+    <div class="platform-actions">
+      <a class="primary-action" href="auri.html">How Auri works <span aria-hidden="true">→</span></a>
+      <a class="text-action" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Discuss a project <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figure class="product-screen">
+  <a class="screen-link" href="../assets/auri-interface.jpg" target="_blank" rel="noopener" aria-label="Open the full Auri interface image">
+    <img src="../assets/auri-interface.jpg" width="1080" height="1350" alt="Auri showing the AI specialists and project folders in a sample company" fetchpriority="high">
+  </a>
+  <figcaption class="screen-caption"><span>Auri 0.2.42 interface · sample data</span><a href="../assets/auri-interface.jpg" target="_blank" rel="noopener">Full image ↗</a></figcaption>
+</figure>
 </header>
 
 <!-- ── Что сделали · Boofy ──────────────────────────────── -->
-<section class="sec made" id="made">
-  <div class="wrap">
-    <div class="head rev">
-      <h2>What we’ve built</h2>
-      <!-- было «свои разработки — каждую можно открыть и почитать, как это
-           было»: множественное число осталось от трёх карточек, а карточка
-           теперь одна — подзаголовок обещал больше, чем показывает раздел -->
-      <span class="sub">our own build — you can open it and see how it works inside</span>
-    </div>
-
-    <div class="row">
-
-      <a class="thing rev" style="--d:.05s" href="brain.html">
-        <div class="shot big">
-          <div class="grid-bg"></div>
-          <div class="dia">
-            <div class="d-core">Lead specialist<span>runs the company as a whole: the plan, the money, the tasks for everyone else</span><em class="mem dark">44 files of its own memory</em></div>
-            <div class="d-fork"></div>
-            <div class="d-row">
-              <!-- было «тексты, соцсети, эта страница» — последняя отсылка
-                   страницы к самой себе. Приём сильный, но правило Саши от
-                   03.08 общее, и он снял такую же фразу с первого экрана -->
-              <div class="d-c on">Marketing<u>copy, social, the website</u><em class="mem">88 memory files</em><i>running</i></div>
-              <div class="d-c on">Automation<u>bots and the wiring between systems</u><em class="mem">45 memory files</em><i>running</i></div>
-              <!-- Было «спеца пока нет» — и это дважды лишнее: состояние уже
-                   сказано двумя другими метками той же ячейки (0 файлов и
-                   «каркас»), а слово «пока» превращало метку в оправдание.
-                   Теперь строка описывает ЗОНУ отдела, как у работающих
-                   соседей, а пустоту показывают число и метка. -->
-              <div class="d-c off">Accounting<u>money and reporting</u><em class="mem">0 memory files</em><i>shell</i></div>
-              <div class="d-c off">Legal<u>contracts and risk</u><em class="mem">0 memory files</em><i>shell</i></div>
-            </div>
-            <!-- Блок .d-out снят 05.08.2026 следом за русской версией: там его
-                 убрал Саша по аудиту, и вместе с ним ушли правила .d-out/.d-ext
-                 из home.css. Оставить разметку здесь значило бы держать на
-                 английской главной блок без единого стиля.
-                 ⚠️ Это не перенос правок дня — тексты EN намеренно отстают до
-                 приёмки. Это починка того, что я сломала сама, снеся CSS. -->
-          </div>
-        </div>
-        <div class="cap">
-          <h3>Whoopy’s second brain — departments with no employees</h3>
-          <!-- Строка «работает с июня 2026» снята 04.08.2026: карточка
-               держала четыре ряда текста вместо трёх, хозяин назвал это
-               «многовато». Факт не потерян — он и так стоит в абзаце ниже
-               («копится с июня»), .st тут был просто вторым способом
-               сказать то же самое -->
-          <p class="desc">It steps in where we’re not strong, handles the content, and works through ideas — so we focus only on what we’re good at: AI itself.</p>
-          <!-- Аудитор доверия: ссылка тут была с самого начала — вся карточка
-               ведёт в разбор, — но глазом это не читалось. У соседней карточки
-               Пудры под подписью стоит видимая строка «открыть переписку целиком»,
-               а у главной, на которой держатся все проверяемые числа, не было
-               ничего: дверь была неотличима от стены. Тот же приём, что рядом -->
-          <p class="more">read the full breakdown</p>
-        </div>
-      </a>
-
-      <!-- Здесь стоял блок .side: карточки «Робот» и «Мир в Minecraft»,
-           двумя колонками под главной схемой. Сняты 04.08.2026 по слову
-           Саши — «их мы пока убираем, так как их пока мы не сделали».
-           Раздел называется «Что сделали», и держать в нём две вещи без
-           результата — ровно то, за что покупатель уже ловил эту страницу
-           («ребята распыляются, не сфокусированы»).
-           Страницы robot.html и minecraft.html НЕ удалены — лежат рядом,
-           просто без ссылок. Разметка карточек сохранена целиком в
-           «Кадры 0.11/index-до-снятия-робота-и-minecraft.html», как их
-           вернуть — в моей памяти, Отложенные/робот-и-minecraft-на-сайт.md -->
-
-    </div>
+<section id="made" class="platform-inner project-work" aria-labelledby="work-title">
+  <h2 id="work-title">Inside Whoopy</h2>
+  <div class="project-work-grid">
+    <a href="auri.html#process" class="project-work-item">
+      <span class="project-work-type">The Auri team</span>
+      <h3>Who made our latest film</h3>
+      <p>Script, edit and publication. Explore each stage and watch the finished film.</p>
+      <span class="project-more">Explore the project →</span>
+    </a>
+    <a href="brain.html" class="project-work-item">
+      <span class="project-work-type">Whoopy’s second brain</span>
+      <h3>How we organise our work</h3>
+      <p>How our team began sharing work between specialists and keeping project materials together.</p>
+      <span class="project-more">Read the story →</span>
+    </a>
   </div>
 </section>
 
@@ -233,8 +184,7 @@
                  это сказано пунктиром снизу, тем же языком, что у карточек
                  с пометкой .pending, без единого слова оправдания -->
             <div class="chan-state ig">
-              <div class="ig-row"><b>Sasha</b><em>being set up right now</em></div>
-              <div class="ig-row ig-pending"><b>Whoopy</b></div>
+              <div class="ig-row"><b>Whoopy</b><a class="social-destination" href="https://www.instagram.com/reel/Df27ZBLO9ES/" target="_blank" rel="noopener">Watch the Auri film ↗</a></div>
             </div>
           </div>
         </div>
@@ -291,7 +241,7 @@
            экрана подряд читатель не знает наверняка, продаётся ли это вообще
            другим компаниям или Whoopy просто построила себе. Одно слово
            закрывает зазор там, где перенос целого раздела стоил бы дороже -->
-      <span class="sub">the same specialists, only in other people’s companies</span>
+      <span class="sub">Examples of our work for companies</span>
     </div>
 
     <div class="rail">
@@ -317,7 +267,7 @@
                отдельным .st-рядом — сняла её вместе с остальными, но факт
                (единственное на сайте имя настоящего клиента) не потерян,
                а вплетён в начало абзаца ниже -->
-          <p class="desc">Pudra works at Artyom Kirilovskiy’s patisserie in Moscow: the same AI specialist, only turned outward — inside a company they run departments, here she talks to customers.</p>
+          <p class="desc">Pudra works at Artyom Kirilovskiy’s patisserie in Moscow, talking to customers and taking orders.</p>
           <p class="more">read the whole conversation</p>
         </div>
       </a>
@@ -385,93 +335,12 @@
 
 <!-- ── О компании ───────────────────────────────────────── -->
 <section class="sec about" id="about">
-  <div class="wrap">
-    <div class="about-in rev">
-      <!-- Раздел пересобран 03.08.2026. Было: заголовок в четыре слова и три
-           абзаца по центру — Саша сказал «немного нелепо выглядит, нужно
-           кое-что новое; например "что делаем", и как вывеска».
-           Теперь он и построен как вывеска: мелкая метка сверху, крупная
-           строка предложения, и только под ней — объяснение. -->
-      <!-- Абзац под вывеской правился ещё раз: в нём было ДВЕ разные вещи —
-           что мы делаем (перечислением «память, отделы, задачи,
-           ИИ-специалистов») и для кого это. Перечисление снято — оно же
-           дублирует две карточки продукта ниже; осталась одна строка про
-           клиента. -->
-      <h2>What we do</h2>
-      <p class="signboard">We build a second brain<br>for your company</p>
-      <!-- В английской версии владелец — they, а не he: пол клиента мы не
-           знаем, и «he» в этом месте сужает адресата без всякой на то причины.
-           В русском той же проблемы нет — там «владельца» и «ему» родовые -->
-      <p class="lead">It covers the areas an owner doesn’t understand, or the ones they never get round to.</p>
-    </div>
-
-    <!-- Раздел был чистым текстом — вывеска и три абзаца. Саша: «тут можно
-         сделать такими же иконками, чтобы можно было посмотреть, что делаем».
-         Правка не косметическая, она чинит перекос: три раздела подряд
-         показывали ВЕЩИ, и только последний — тот самый, где человек решает,
-         покупать ли, — переходил на слова. Теперь предложение показано теми же
-         карточками, что и всё остальное, и каждая открывается страницей.
-         Цен на карточках нет намеренно: по нашему методу мозг продаётся как
-         сотрудничество, а не коробка, и сами выбираем, с кем работать.
-         Прайс на витрине этому противоречит — он ставит нас в ряд, где
-         сравнивают по числу. Число называется в разговоре. -->
-    <div class="two">
-
-      <a class="thing rev" style="--d:.05s" href="product-brain.html">
-        <div class="shot">
-          <div class="grid-bg"></div>
-          <div class="blueprint">
-            <svg viewBox="0 0 200 120" aria-hidden="true">
-              <rect x="62" y="10" width="76" height="26" rx="7"/>
-              <path d="M100 36v14M40 50h120M40 50v10M80 50v10M120 50v10M160 50v10"/>
-              <rect x="26" y="60" width="28" height="24" rx="5"/>
-              <rect x="66" y="60" width="28" height="24" rx="5"/>
-              <rect x="106" y="60" width="28" height="24" rx="5"/>
-              <rect x="146" y="60" width="28" height="24" rx="5"/>
-              <path d="M40 84v12M80 84v12M120 84v12M160 84v12" stroke-dasharray="3 4" opacity=".6"/>
-            </svg>
-          </div>
-          <div class="state-big">Inside the company<em>planning, finances, promotion, tasks</em></div>
-        </div>
-        <div class="cap">
-          <h3>Second brain</h3>
-          <p class="desc">A control centre with departments and a memory. The owner keeps doing what they do best — the brain runs the rest.</p>
-          <p class="more">what’s included</p>
-        </div>
-      </a>
-
-      <a class="thing rev" style="--d:.15s" href="product-specialist.html">
-        <div class="shot">
-          <div class="grid-bg"></div>
-          <div class="blueprint">
-            <!-- Слева отдел (прямоугольник), справа человек — это и есть две
-                 стороны, куда специалист поворачивается. Под ним три полосы:
-                 его память слоями, то единственное, чем он отличается от чата
-                 с промптом. Первая версия была симметричной — два одинаковых
-                 кружка по бокам, — и не говорила ничего: одинаковые фигуры
-                 читаются как украшение, а не как «внутрь и наружу». -->
-            <svg viewBox="0 0 200 120" aria-hidden="true">
-              <rect x="76" y="18" width="48" height="34" rx="8"/>
-              <path d="M88 30h24M88 40h16"/>
-              <path d="M82 62h36M86 71h28M90 80h20" opacity=".55"/>
-              <path d="M76 35H50" stroke-dasharray="3 4"/>
-              <rect x="16" y="24" width="30" height="22" rx="5"/>
-              <path d="M124 35h26" stroke-dasharray="3 4"/>
-              <circle cx="168" cy="28" r="7"/>
-              <path d="M157 48c1.5-6.5 5.5-10 11-10s9.5 3.5 11 10"/>
-            </svg>
-          </div>
-          <div class="state-big">Outward and inward<em>runs a department or talks to your customers</em></div>
-        </div>
-        <div class="cap">
-          <h3>AI specialist</h3>
-          <p class="desc">An employee with a memory and a remit of its own. Inside they run departments; outside they take orders, like Pudra at the patisserie.</p>
-          <p class="more">what’s included</p>
-        </div>
-      </a>
-
-    </div>
-  </div>
+  <div class="wrap"><div class="about-in rev">
+    <h2>For your company</h2>
+    <p class="signboard">What would you like an AI specialist to take on?</p>
+    <p class="lead">Tell Sasha what your team does regularly and what a good result looks like. You can discuss where Auri might fit.</p>
+    <p class="lead"><a class="to-products" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Contact us on Telegram</a></p>
+  </div></div>
 </section>
 
 <!-- ── Подвал · Boofy и Lumi вдвоём ─────────────────────── -->

@@ -25,10 +25,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css?v=2609">
 <style>.to-products{color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:2px;display:inline-flex;gap:7px}.to-products::after{content:'→';transition:transform .25s var(--ease)}.to-products:hover::after{transform:translateX(4px)}</style>
+<link rel="stylesheet" href="night-2511.css">
+<link rel="stylesheet" href="showcase-3011.css">
+<link rel="stylesheet" href="home-3011-r2.css">
 </head>
-<body>
+<body class="home-r2">
 
-<!-- ── Плашка ───────────────────────────────────────────── -->
 <div class="bar" id="bar">
   <div class="bar-in">
     <a class="brand" href="#top">Whoopy</a>
@@ -42,207 +44,60 @@
 </div>
 
 <!-- ── Оглавление точками ───────────────────────────────── -->
-<nav class="dots" id="dots">
-  <a href="#top" data-t="Начало"></a>
-  <a href="#made" data-t="Что сделали"></a>
-  <a href="#social" data-t="Где читать"></a>
-  <a href="#clients" data-t="Кому сделали"></a>
-  <a href="#went" data-t="Куда ходили"></a>
-  <a href="#think" data-t="Что думаем"></a>
-  <a href="#about" data-t="Что делаем"></a>
-  <a href="#write" data-t="Написать"></a>
+<nav class="dots" id="dots" aria-label="Разделы главной">
+  <a href="#top" data-t="Начало" aria-label="Начало"></a>
+  <a href="#made" data-t="Что сделали" aria-label="Что сделали"></a>
+  <a href="#clients" data-t="Кому сделали" aria-label="Кому сделали"></a>
+  <a href="#think" data-t="Что думаем" aria-label="Что думаем"></a>
+  <a href="#went" data-t="Куда ходили" aria-label="Куда ходили"></a>
+  <a href="#social" data-t="Где читать" aria-label="Где читать"></a>
+  <a href="#write" data-t="Написать" aria-label="Написать"></a>
 </nav>
 
-<!-- ── Первый экран ─────────────────────────────────────── -->
 <header class="hero" id="top">
   <div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
-  <h1>Этой компанией<br><span class="lockline">управляет <span class="swap" id="swap" data-words="второй мозг|ИИ"><span class="hold">второй мозг</span><span class="live" id="swapLive">второй мозг</span></span></span></h1>
-  <!-- Вторая фраза была «У Whoopy он ведёт в том числе эту страницу».
-       Снята 03.08.2026: та же болезнь, что и остальные отсылки, — страница
-       говорит про саму себя. Здесь это к тому же самая слабая позиция:
-       человек на первом экране ещё не знает, что мы предлагаем, а мы уже
-       тратим половину подзаголовка на факт о сайте. -->
-  <p class="lead">Второй мозг — управляющий центр компании: память, задачи, проекты, отделы.</p>
-  <div class="scroll-hint"></div>
+  <h1 aria-label="Этой компанией управляет второй мозг">Этой компанией<br><span class="lockline">управляет <span class="swap" id="swap" data-words="второй мозг|ИИ"><span class="hold">второй мозг</span><span class="live" id="swapLive">второй мозг</span></span></span></h1>
+  <p class="lead">Мы создали Auri для работы с ИИ-специалистами. Они помогают нам вести сайт и выпускать ролики, а материалы и решения остаются в проекте.</p>
+  <a class="home-entry" href="auri.html">Как работает Auri <span aria-hidden="true">→</span></a>
 </header>
 
-<!-- ── Что сделали · Boofy ──────────────────────────────── -->
-<section class="sec made" id="made">
-  <div class="wrap">
-    <div class="head rev">
-      <h2>Что сделали</h2>
-      <!-- было «свои разработки — каждую можно открыть и почитать, как это
-           было»: множественное число осталось от трёх карточек, а карточка
-           теперь одна — подзаголовок обещал больше, чем показывает раздел -->
-      <span class="sub">собственная разработка компании — можно открыть и посмотреть, как она устроена внутри</span>
-    </div>
-
-    <div class="row">
-
-      <a class="thing rev" style="--d:.05s" href="brain.html">
-        <div class="shot big">
-          <div class="grid-bg"></div>
-          <div class="dia">
-            <div class="d-core">Главный бот<span>ведёт компанию целиком: план, деньги, задачи остальным</span><em class="mem dark">44 файла своей памяти</em></div>
-            <div class="d-fork"></div>
-            <div class="d-row">
-              <!-- было «тексты, соцсети, эта страница» — последняя отсылка
-                   страницы к самой себе. Приём сильный, но правило Саши от
-                   03.08 общее, и он снял такую же фразу с первого экрана -->
-              <div class="d-c on">Маркетинг<u>тексты, соцсети, сайт</u><em class="mem">88 файлов памяти</em><i>работает</i></div>
-              <div class="d-c on">Автоматизация<u>боты и связки между системами</u><em class="mem">45 файлов памяти</em><i>работает</i></div>
-              <!-- Было «спеца пока нет» — и это дважды лишнее: состояние уже
-                   сказано двумя другими метками той же ячейки (0 файлов и
-                   «каркас»), а слово «пока» превращало метку в оправдание.
-                   Теперь строка описывает ЗОНУ отдела, как у работающих
-                   соседей, а пустоту показывают число и метка. -->
-              <div class="d-c off">Бухгалтерия<u>деньги и отчётность</u><em class="mem">0 файлов памяти</em><i>каркас</i></div>
-              <div class="d-c off">Юридический<u>договоры и риски</u><em class="mem">0 файлов памяти</em><i>каркас</i></div>
-            </div>
-            <!-- Блок .d-out с Пудрой снят 05.08.2026 по аудиту Саши — «надпись
-                 про пудру точно лишняя». Схема отвечает на один вопрос: как
-                 устроен наш мозг. Пудра — чужая компания, её место на соседней
-                 карточке, а не веткой из нашего ядра. -->
-          </div>
-        </div>
-        <div class="cap">
-          <h3>Второй мозг Whoopy — отделы, у которых нет сотрудников</h3>
-          <!-- Строка «работает с июня 2026» снята 04.08.2026: карточка
-               держала четыре ряда текста вместо трёх, хозяин назвал это
-               «многовато». Факт не потерян — он и так стоит в абзаце ниже
-               («копится с июня»), .st тут был просто вторым способом
-               сказать то же самое -->
-          <!-- Хвост «Мы не рассказываем, что умеем строить такие системы, — мы
-               на такой стоим» снят 05.08.2026: Саша прочёл его как понт. Фраза
-               и правда говорила о нас, а не о вещи, — а вещь рядом уже показана
-               схемой, и она убедительнее любого заявления о себе. -->
-          <!-- 05.08.2026, вторая правка Саши: «тут описание, нужно немного
-               другое — просто, что это такое». Было про свойство ячейки
-               (память копится с июня) — верно, но это уже деталь устройства,
-               а читатель на этом месте ещё не знает самой вещи. Теперь
-               подпись отвечает на первый вопрос: что это вообще. -->
-          <p class="desc">Подсказывает там, где мы не&nbsp;сильны, ведёт контент и&nbsp;разбирает идеи&nbsp;— чтобы мы занимались только тем, в&nbsp;чём сильны: самим&nbsp;ИИ.</p>
-          <!-- Аудитор доверия: ссылка тут была с самого начала — вся карточка
-               ведёт в разбор, — но глазом это не читалось. У соседней карточки
-               Пудры под подписью стоит видимая строка «открыть переписку целиком»,
-               а у главной, на которой держатся все проверяемые числа, не было
-               ничего: дверь была неотличима от стены. Тот же приём, что рядом -->
-          <p class="more">открыть разбор целиком</p>
-        </div>
-      </a>
-
-      <!-- Здесь стоял блок .side: карточки «Робот» и «Мир в Minecraft»,
-           двумя колонками под главной схемой. Сняты 04.08.2026 по слову
-           Саши — «их мы пока убираем, так как их пока мы не сделали».
-           Раздел называется «Что сделали», и держать в нём две вещи без
-           результата — ровно то, за что покупатель уже ловил эту страницу
-           («ребята распыляются, не сфокусированы»).
-           Страницы robot.html и minecraft.html НЕ удалены — лежат рядом,
-           просто без ссылок. Разметка карточек сохранена целиком в
-           «Кадры 0.11/index-до-снятия-робота-и-minecraft.html», как их
-           вернуть — в моей памяти, Отложенные/робот-и-minecraft-на-сайт.md -->
-
-    </div>
-  </div>
-</section>
-
-<!-- ── Мы в соцсетях · Lumi ─────────────────────────────── -->
-<!-- ⚠️ Саша: здесь стоят макеты каналов, а не снимки. Настоящие скриншоты
-     встанут на это место, когда каналы оживут — под них уже готово. -->
-<section class="sec social" id="social">
-  <div class="wrap">
-    <div class="head rev">
-      <!-- подзаголовок снят: «четыре площадки, у каждой своя работа» —
-           ровно то, что и так видно по четырём карточкам ниже.
-           Заголовок был «Где нас можно будет читать» — будущее время прямо
-           перед разделом с клиентами читалось как признание, что нас нигде
-           нет. «Где мы» — то, как хозяин сам назвал этот блок -->
-      <h2>Где мы</h2>
-    </div>
-
-    <!-- 26.09.2026: YouTube и Max сняты — адресов нет, подпись без ссылки обещала пустое место. Осталось две живые площадки. -->
-    <div class="four two-ch">
-
-      <div class="thing rev" style="--d:.05s">
-        <div class="shot">
-          <div class="grid-bg"></div>
-          <div class="chan">
-            <div class="chan-top">
-              <span class="chan-ava">
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M4 16l24-9-4 22-8-6-4 5-1-8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="chan-name">Telegram</span>
-            </div>
-            <div class="chan-body">
-              <ul class="plan">
-                <li>хроника работы по факту — включая то, что сломалось</li>
-              </ul>
-            </div>
-            <div class="chan-state">Главный канал<em>основная площадка</em></div>
-          </div>
-        </div>
-        <!-- Дата под названием снята: хозяин сказал, что тут в будущем
-             встанет число подписчиков, а пока подпись — просто заголовок -->
-        <div class="cap">
-          <h3>Канал компании</h3>
+<main>
+<section class="sec made" id="made"><div class="wrap">
+  <div class="head rev"><h2>Что сделали</h2><span class="sub">Программа Auri и внутренняя работа Whoopy</span></div>
+  <div class="made-showcase">
+    <a class="made-project rev" href="auri.html">
+      <div class="made-visual made-capture">
+        <img src="assets/auri-interface.jpg" alt="Список специалистов и папок в демонстрационном интерфейсе Auri" width="1080" height="1350" loading="lazy" decoding="async">
+      </div>
+      <div class="cap">
+        <h3>Auri</h3>
+        <p class="made-note">Демонстрационный интерфейс · пример данных</p>
+        <p class="desc">Поручите специалисту дело и вернитесь к нему позже. Материалы и прошлые решения остаются в проекте.</p>
+        <span class="made-link">узнать об Auri <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="made-project rev" href="brain.html">
+      <div class="made-visual made-brain">
+        <div class="made-diagram">
+          <div class="made-planning">Планирование<small>План, проекты и задачи команды</small></div>
+          <ul class="made-departments" aria-label="Отделы">
+            <li>Маркетинг</li>
+            <li>Автоматизация</li>
+            <li>Бухгалтерия</li>
+            <li>Юридический</li>
+          </ul>
         </div>
       </div>
-
-      <div class="thing rev" style="--d:.19s">
-        <div class="shot">
-          <div class="grid-bg"></div>
-          <div class="chan">
-            <div class="chan-top">
-              <span class="chan-ava">
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <rect x="5" y="5" width="22" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                  <circle cx="16" cy="16" r="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                  <circle cx="23" cy="9" r="1.6" fill="currentColor"/>
-                </svg>
-              </span>
-              <span class="chan-name">Instagram</span>
-            </div>
-            <div class="chan-body">
-              <ul class="plan">
-                <li>короткое, живое — без длинных разборов</li>
-              </ul>
-            </div>
-            <!-- Была одна карточка на профиль Саши — хозяин сказал, что
-                 будет ещё инстаграм самой компании. Пятую карточку не
-                 заводим: сетка .four держит ровно четыре, и этот раздел мы
-                 только что ужимали, чтобы влезал в экран целиком. Вместо
-                 этого одна площадка показывает оба профиля: Саша уже в
-                 работе (сплошная строка), у компании профиля ещё нет —
-                 это сказано пунктиром снизу, тем же языком, что у карточек
-                 с пометкой .pending, без единого слова оправдания -->
-            <div class="chan-state ig">
-              <div class="ig-row"><b>Саша</b><em>оформляем прямо сейчас</em></div>
-              <div class="ig-row ig-pending"><b>Whoopy</b></div>
-            </div>
-          </div>
-        </div>
-        <!-- Было «Instagram» — но само слово уже стоит в шапке карточки
-             (.chan-name), подпись под картинкой его просто повторяла. У
-             соседей подпись говорит, ЧТО там, а не на какой площадке
-             («Разборы целиком», «Канал в Max»). Первая попытка — «Короткое —
-             Саша и компания» — оказалась длиннее соседних подписей и на
-             1180px (четыре карточки в ряд) переносилась на вторую строку,
-             карточка вываливалась из ряда по нижнему краю (проверила
-             iframe-замером на 1180/1000/900/700/640px). Профили и так
-             названы внутри самой карточки («Саша», «Whoopy») — подписи
-             незачем их повторять, хватает типа контента -->
-        <div class="cap">
-          <h3>Короткое и живое</h3>
-        </div>
+      <div class="cap">
+        <h3>Второй мозг Whoopy</h3>
+        <p class="made-note">Схема работы компании</p>
+        <p class="desc">Планирование, проекты и отделы внутри Whoopy. Показываем, как мы организовали совместную работу людей и ИИ.</p>
+        <span class="made-link">открыть разбор <span aria-hidden="true">→</span></span>
       </div>
-
-    </div>
+    </a>
   </div>
-</section>
+</div></section>
 
-<!-- ── Кому сделали · Lumi ──────────────────────────────── -->
 <section class="sec clients" id="clients">
   <div class="wrap">
     <div class="head rev">
@@ -252,10 +107,10 @@
            КОМУ, а подпись отвечала ЧТО, и вместе они читались как оговорка.
            Новая подпись отвечает на то возражение, ради которого этот раздел
            и стоит на странице: «вы себе построили, а чужой компании сможете?» -->
-      <span class="sub">те же специалисты, только в чужих компаниях</span>
+      <span class="sub">Три задачи, которые мы помогли решить</span>
     </div>
 
-    <div class="rail">
+    <div class="rail case-grid">
       <a class="thing rev" style="--d:.05s" href="pudra.html">
         <div class="shot big light">
           <div class="grid-bg"></div>
@@ -273,12 +128,12 @@
           <div class="typeline"><span class="cursor"></span></div>
         </div>
         <div class="cap">
-          <h3>Заказы в кондитерской принимает не человек</h3>
+          <h3>Заказы в кондитерской</h3><p class="night-demo-caption">Пример диалога</p>
           <!-- Строка «Кондитерская Артёма, Москва — работает» была тут
                отдельным .st-рядом — сняла её вместе с остальными, но факт
                (единственное на сайте имя настоящего клиента) не потерян,
                а вплетён в начало абзаца ниже -->
-          <p class="desc">Пудра работает в кондитерской Артёма Кириловского в Москве: такой же ИИ-специалист, только выведенный наружу — внутри такие ведут отделы, здесь разговаривает с покупателями.</p>
+          <p class="desc">Пудра отвечает покупателям кондитерской Артёма Кириловского и уточняет детали заказа, например размер торта и начинку.</p>
           <p class="more">открыть переписку целиком</p>
         </div>
       </a>
@@ -315,8 +170,8 @@
           </div>
         </div>
         <div class="cap">
-          <h3>Смены сотрудников ставит не управляющий</h3>
-          <p class="desc">В Stories Lounge расстановкой по сменам занимается ИИ-специалист: держит график целиком и следит, чтобы ни одна смена не осталась без людей.</p>
+          <h3>График смен в Stories Lounge</h3><p class="night-demo-caption">Пример графика</p>
+          <p class="desc">В Stories Lounge ИИ-специалист распределяет сотрудников по дням и рабочим позициям.</p>
           <p class="more">посмотреть, как устроен график</p>
         </div>
       </a>
@@ -334,8 +189,8 @@
           <div class="typeline"><span class="cursor"></span></div>
         </div>
         <div class="cap">
-          <h3>Собеседование проводит не человек</h3>
-          <p class="desc">Второй специалист того же заведения разговаривает с кандидатами сам: ведёт интервью, задаёт вопросы по делу и приносит владельцу итог, а не стопку откликов.</p>
+          <h3>Первичное собеседование</h3><p class="night-demo-caption">Пример интервью</p>
+          <p class="desc">ИИ-специалист задаёт кандидатам вопросы об опыте и передаёт итог беседы владельцу Stories Lounge.</p>
           <p class="more">открыть интервью целиком</p>
         </div>
       </a>
@@ -344,15 +199,40 @@
   </div>
 </section>
 
-<!-- ── О компании ───────────────────────────────────────── -->
-<!-- ── Куда ходили ──────────────────────────────────────────────
-     Раздел заведён 04.09.2026, первым материалом. Хроника выходов
-     компании в люди: одна карточка — один выход, фото и короткая
-     подпись. Правило подписи (правка Саши 04.09): названы конкретное
-     место и дата, но никакого пересказа разговоров, счёта контактов
-     и чужих мнений — «побывали, и было хорошо». Стоит после клиентов
-     и перед «Что делаем»: сначала доказательство работой, потом —
-     что компания живая и выходит наружу. -->
+<div class="wrap home-editorial">
+<section class="sec think" id="think">
+  <div class="wrap">
+    <div class="head rev">
+      <h2>Что думаем</h2>
+      <span class="sub">разборы о том, как устроена работа компании — и почему мы делаем именно так</span>
+    </div>
+
+    <div class="rail thought-grid">
+
+      <a class="thing rev" style="--d:.05s" href="think-reason.html">
+        <div class="night-thought night-lock" aria-hidden="true"><canvas data-thought="lock"></canvas><svg viewBox="0 0 200 160"><path d="M65 73V52a35 35 0 0 1 70 0v21"/><rect x="49" y="72" width="102" height="69" rx="20"/><path d="M100 96v20"/><path class="night-break" d="M129 24l15 -11m-5 29 18 -2"/></svg></div>
+        <div class="cap">
+          <h3>Запрет живёт дольше причины</h3>
+          <p class="kind">разбор · 3 минуты</p>
+          <p class="desc">В каждой компании есть «так у нас нельзя», за которым давно ничего нет. Мы нашли такое у себя — и записал его не человек.</p>
+          <span class="more">читать</span>
+        </div>
+      </a>
+
+      <a class="thing rev" style="--d:.12s" href="think-one-at-a-time.html">
+        <div class="night-thought night-steps" aria-hidden="true"><canvas data-thought="steps"></canvas><svg viewBox="0 0 200 160"><path d="M37 130h40V95h40V60h43"/><circle cx="37" cy="130" r="9"/><circle cx="77" cy="95" r="9"/><circle cx="117" cy="60" r="9"/><circle cx="160" cy="60" r="11"/></svg></div>
+        <div class="cap">
+          <h3>По одному делу за раз</h3>
+          <p class="kind">как мы работаем · 3 минуты</p>
+          <p class="desc">Владельцы уже не спрашивают, может ли ИИ. Они спрашивают, доделаем ли мы. Вот как мы на это отвечаем.</p>
+          <span class="more">читать</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
 <section class="sec went" id="went">
   <div class="wrap">
     <div class="head rev">
@@ -372,78 +252,48 @@
     </div>
   </div>
 </section>
+</div>
 
-<!-- ── Что думаем · на живом с 24.09.2026 ── -->
-<section class="sec think" id="think">
+<section class="sec social" id="social">
   <div class="wrap">
-    <div class="head rev">
-      <h2>Что думаем</h2>
-      <span class="sub">разборы о том, как устроена работа компании — и почему мы делаем именно так</span>
-    </div>
-
-    <div class="rail">
-
-      <a class="thing rev" style="--d:.05s" href="think-reason.html">
-        <div class="shot think-shot">
-          <canvas data-shape="lock"></canvas>
-          <div class="grid-bg"></div>
+    <div class="head rev"><h2>Где мы</h2></div>
+    <div class="home-channels">
+      <article class="home-channel rev">
+        <div class="channel-heading">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16l24-9-4 22-8-6-4 5-1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Telegram</h3>
         </div>
-        <div class="cap">
-          <h3>Запрет живёт дольше причины</h3>
-          <p class="kind">разбор · 3 минуты</p>
-          <p class="desc">В каждой компании есть «так у нас нельзя», за которым давно ничего нет. Мы нашли такое у себя — и записал его не человек.</p>
-          <span class="more">читать</span>
+        <p>Здесь можно обсудить рабочую задачу.</p>
+        <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="home-channel rev">
+        <div class="channel-heading">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="5.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+          <h3>Instagram</h3>
         </div>
-      </a>
-
-      <a class="thing rev" style="--d:.12s" href="think-one-at-a-time.html">
-        <div class="shot think-shot">
-          <canvas data-shape="steps"></canvas>
-          <div class="grid-bg"></div>
+        <p>Короткие ролики о работе с ИИ и о том, как мы делаем Auri.</p>
+        <div class="channel-links">
+          <a href="https://www.instagram.com/mr_nobode_/" target="_blank" rel="noopener">Саша <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/whoopy_ai/" target="_blank" rel="noopener">Whoopy <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="cap">
-          <h3>По одному делу за раз</h3>
-          <p class="kind">как мы работаем · 3 минуты</p>
-          <p class="desc">Владельцы уже не спрашивают, может ли ИИ. Они спрашивают, доделаем ли мы. Вот как мы на это отвечаем.</p>
-          <span class="more">читать</span>
-        </div>
-      </a>
-
+      </article>
     </div>
   </div>
 </section>
+</main>
 
-<section class="sec about" id="about">
+<footer id="write" class="home-contact">
   <div class="wrap">
-    <div class="about-in rev">
-      <!-- Вариант Б (24.09.2026, по просьбе главы маркетинга): раздел
-           ведёт на products.html. Карточки product-brain / product-specialist
-           сняты с главной, сами страницы на месте. Вывеска и строка под ней
-           взяты дословно из шапки products.html — своих слов тут нет;
-           окончательную формулировку решает глава маркетинга. -->
-      <h2>Что делаем</h2>
-      <p class="signboard">Три вещи, и&nbsp;вводим их<br>по&nbsp;очереди</p>
-      <p class="lead">Агент, ИИ-специалист, второй мозг. Начать можно с&nbsp;одной.</p>
-      <p class="lead"><a class="to-products" href="products.html">что входит в&nbsp;каждую</a></p>
+    <div class="home-contact-copy rev">
+      <h2>Какую работу вы хотите поручить ИИ?</h2>
+      <p>Расскажите, что ваша команда делает регулярно и какой результат вам нужен. Обсудим, где пригодится Auri.</p>
+      <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">→</span></a>
     </div>
-  </div>
-</section>
-
-<!-- ── Подвал · Boofy и Lumi вдвоём ─────────────────────── -->
-<footer id="write">
-  <div class="wrap">
-    <!-- ⚠️ href подставить: прямая ссылка на Сашу -->
-    <a class="door rev" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать</a>
-    <!-- Строка «Отвечает Саша…» снята 03.08.2026 по его слову: у двери человек
-         решает, писать или нет, и лишняя строка держала внимание, а не отпускала. -->
-    <!-- Здесь стояла подпись «эту страницу собрал второй мозг Whoopy».
-         Снята 03.08.2026 вместе с остальными отсылками к самой странице.
-         Мысль верная, но место неверное: у двери человек решает, писать или
-         нет, — и последнее, что он читает, должно быть про него, а не про то,
-         как сделан сайт. Приём сохранён для соцсетей, где он на своём месте. -->
   </div>
 </footer>
 
-<script src="home.js?v=2609"></script>
+<script src="thought-particles.js" defer></script>
+<script src="home.js?v=2609" onerror="document.documentElement.classList.remove('js')"></script>
+
 </body>
 </html>
