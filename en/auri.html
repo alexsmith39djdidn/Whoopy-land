@@ -2,54 +2,296 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>How Auri works · Whoopy</title>
-  <meta name="description" content="See how two AI specialists and Sasha took a Whoopy film from script to publication.">
-  <link rel="stylesheet" href="../platform.css">
+  <title>Auri · Whoopy</title>
+  <meta name="description" content="Auri — software for working with AI specialists and agents on a dedicated Mac mini and inside your Telegram.">
+  <link rel="alternate" href="../auri.html" hreflang="ru">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../r3.css">
 </head>
-<body class="platform-page"><div role="note" lang="en" style="box-sizing:border-box;padding:12px 18px;background:#fff3ce;color:#3d3213;font:14px/1.4 system-ui,sans-serif;text-align:center">Earlier English edition · not updated to match the Russian preview.</div>
-<a class="platform-skip" href="#top">Skip to content</a>
-<header class="platform-mast">
-  <div class="platform-inner">
-    <a class="platform-wordmark" href="index.html">Whoopy</a>
-    <nav aria-label="Navigation">
-      <a href="auri.html" aria-current="page">Auri</a>
-      <a href="../auri.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
-      <a class="mast-contact" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Discuss a project <span aria-hidden="true">↗</span></a>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="r3-bar">
+  <div class="r3-bar-in">
+    <a class="r3-brand" href="index.html"><span aria-hidden="true">←</span> Whoopy</a>
+    <nav class="r3-nav-links" aria-label="Auri sections">
+      <a href="#intro-film">Overview</a>
+      <a href="#entry">How it starts</a>
+      <a href="#workflow">Live reel release</a>
+      <a href="#memory">Project memory</a>
     </nav>
+    <div class="r3-bar-actions">
+      <a class="r3-lang" href="../auri.html" hreflang="ru" lang="ru">RU</a>
+      <a class="r3-write-pill" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Message us</a>
+    </div>
   </div>
 </header>
-<main id="top" tabindex="-1">
-  <section class="case-layout platform-inner" aria-labelledby="case-title">
-    <div class="case-heading">
-      <p class="platform-kicker">A project from Whoopy</p>
-      <h1 id="case-title">How we work<br><em>in Auri</em></h1>
-      <p class="platform-intro">In Auri, each AI specialist takes responsibility for part of a project. For this film, the marketing lead handled the script and publication, the editor assembled the video, and Sasha chose the final cut.</p>
-    </div>
-    <figure class="case-film">
-      <video controls playsinline preload="metadata" width="1080" height="1920" poster="../assets/team-film-cover.jpg" aria-label="How does an AI specialist join your team?">
-        <source src="../assets/team-film.mp4" type="video/mp4">
-        <a href="../assets/team-film.mp4">Open the film</a>
-      </video>
-      <figcaption class="film-caption"><span>Finished film · 44 s · in Russian</span><a class="film-source" href="https://www.instagram.com/reel/Df27ZBLO9ES/" target="_blank" rel="noopener">On Instagram ↗</a></figcaption>
-    </figure>
-    <div class="case-steps" id="process">
-      <h2>Who did what</h2>
-    <details name="film-steps" open><summary>Script</summary><p>Sasha and the AI marketing lead agreed on the idea and script. The marketing lead handed the script to the AI video editor.</p></details>
-    <details name="film-steps"><summary>Edit</summary><p>After the first cut, the editor proposed a new way to stage the scenes. The final version includes subtitles.</p></details>
-    <details name="film-steps"><summary>Publication</summary><p>Sasha approved the final cut. The marketing lead checked the video, cover and caption, then published it on Whoopy’s Instagram.</p></details>
+
+<main>
+  <section class="auri-hero">
+    <div class="wrap">
+      <div class="auri-hero-grid">
+        <div>
+          <div class="r3-kicker">
+            <span class="r3-kicker-dot" aria-hidden="true"></span>
+            <span>Whoopy Platform · Mac mini + Telegram</span>
+          </div>
+          <h1 class="auri-h1">Auri</h1>
+          <p class="auri-subtitle">Software for working with <span class="serif">AI specialists</span></p>
+          <p class="auri-hero-desc">Assign a task to a specialist, review the result and decide what to refine. When you return to the project a week later, all materials and past decisions are already in place.</p>
+
+          <div class="r3-distinction">
+            <div class="r3-dist-item">
+              <span class="r3-dist-label">Agent</span>
+              <p>Handles one repeatable task by a clear playbook.</p>
+            </div>
+            <div class="r3-dist-item">
+              <span class="r3-dist-label">Specialist</span>
+              <p>A full team member with memory who learns on the job and directs agents.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="auri-scene" data-auri-tabs>
+          <div class="auri-scene-top">
+            <div class="auri-tabs" role="tablist" aria-label="Live Auri workflow examples">
+              <button class="auri-tab" role="tab" type="button" aria-selected="true" data-tab-target="marketing">Marketing</button>
+              <button class="auri-tab" role="tab" type="button" aria-selected="false" data-tab-target="edit">Editing</button>
+              <button class="auri-tab" role="tab" type="button" aria-selected="false" data-tab-target="site">Website</button>
+            </div>
+            <span class="auri-live-badge"><i aria-hidden="true"></i>live example</span>
+          </div>
+
+          <div class="auri-flow" data-tab-panel="marketing">
+            <div class="auri-step is-active">
+              <span class="auri-step-time">input</span>
+              <div class="auri-step-body">
+                <strong>Brief to Head of Marketing</strong>
+                <span>"Review the client's materials and write a short video script explaining how the service works."</span>
+              </div>
+              <span class="auri-step-tag">brief</span>
+            </div>
+            <div class="auri-step">
+              <span class="auri-step-time">work</span>
+              <div class="auri-step-body">
+                <strong>Uses project memory</strong>
+                <span>Checks brand tone, past releases and aligns the structure before handing off to editing</span>
+              </div>
+              <span class="auri-step-tag">active</span>
+            </div>
+            <div class="auri-step">
+              <span class="auri-step-time">output</span>
+              <div class="auri-step-body">
+                <strong>Script saved in the project folder</strong>
+                <span>Passed to the Video Editor; messaging decisions are recorded in department memory</span>
+              </div>
+              <span class="auri-step-tag">done</span>
+            </div>
+          </div>
+
+          <div class="auri-flow" data-tab-panel="edit" hidden>
+            <div class="auri-step is-active">
+              <span class="auri-step-time">input</span>
+              <div class="auri-step-body">
+                <strong>Task to Video Editor</strong>
+                <span>"Cut a short reel from the script. Save the video and edit sheet in the project."</span>
+              </div>
+              <span class="auri-step-tag">script</span>
+            </div>
+            <div class="auri-step">
+              <span class="auri-step-time">work</span>
+              <div class="auri-step-body">
+                <strong>Scene pacing and subtitles</strong>
+                <span>Proposes visual rhythm, cleans the audio and renders a review cut</span>
+              </div>
+              <span class="auri-step-tag">editing</span>
+            </div>
+            <div class="auri-step">
+              <span class="auri-step-time">output</span>
+              <div class="auri-step-body">
+                <strong>Final cut and edit sheet</strong>
+                <span>Ready for review; adjustments are made before anything goes live</span>
+              </div>
+              <span class="auri-step-tag">in folder</span>
+            </div>
+          </div>
+
+          <div class="auri-flow" data-tab-panel="site" hidden>
+            <div class="auri-step is-active">
+              <span class="auri-step-time">input</span>
+              <div class="auri-step-body">
+                <strong>Task to Site Specialist</strong>
+                <span>"Redesign the homepage and case cards, verify across 390 / 768 / 1440."</span>
+              </div>
+              <span class="auri-step-tag">task</span>
+            </div>
+            <div class="auri-step">
+              <span class="auri-step-time">work</span>
+              <div class="auri-step-body">
+                <strong>Local build and live inspection</strong>
+                <span>Updates layout, checks links and typography locally without touching production</span>
+              </div>
+              <span class="auri-step-tag">check</span>
+            </div>
+            <div class="auri-step">
+              <span class="auri-step-time">output</span>
+              <div class="auri-step-body">
+                <strong>Preview submitted for review</strong>
+                <span>Report and screenshots handed to Head of Marketing; decisions saved in memory</span>
+              </div>
+              <span class="auri-step-tag">ready</span>
+            </div>
+          </div>
+
+          <div class="auri-scene-foot">
+            <span>Live Auri work cycle example</span>
+            <span>Mac mini · local memory</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="platform-inner platform-memory">
-    <h2>What we saved<br><em>for the next film</em></h2>
-    <div><p>After the first cut, we saved one decision in the team’s project notes. The marketing lead decides what the audience needs to understand. The editor proposes how to show it. Both can use that decision on the next film.</p><a class="interface-ref" href="../assets/auri-interface.jpg" target="_blank" rel="noopener">View the Auri interface ↗</a><small class="interface-note">Demo version 0.2.42, sample data.</small></div>
+
+  <section class="r3-sec" id="intro-film">
+    <div class="wrap">
+      <div class="auri-media-grid">
+        <figure class="auri-video-frame rev">
+          <video controls playsinline preload="none" width="1080" height="1920" poster="../assets/auri-intro-cover.jpg" aria-labelledby="intro-film-title">
+            <source src="../assets/auri-intro.mp4" type="video/mp4">
+            <a href="../assets/auri-intro.mp4">Open video</a>
+          </video>
+          <figcaption class="auri-video-cap">Meet Auri · vertical overview (RU audio)</figcaption>
+        </figure>
+
+        <div class="rev" style="--d:.08s">
+          <div class="r3-sec-head" style="margin-bottom: 18px;">
+            <h2 id="intro-film-title">Meet <span class="serif">Auri</span></h2>
+          </div>
+          <p style="max-width: 48ch; color: var(--ink-2); font-size: 17px; line-height: 1.62;">Instead of dozens of disposable chats where you explain everything from scratch every morning, each specialist in Auri has its own project folder, persistent memory and clear role in the team.</p>
+          <p style="margin-top: 14px; max-width: 48ch; color: var(--ink-2); font-size: 17px; line-height: 1.62;">You talk to it in regular Telegram by text or voice, while deliverables, files and decision history stay on your dedicated Mac&nbsp;mini.</p>
+        </div>
+      </div>
+    </div>
   </section>
-  <section class="platform-inner platform-contact" id="contact">
-    <h2>What would you like<br><em>AI to take on?</em></h2>
-    <div><p>Tell Sasha what your team does regularly and what a good result looks like. Together we can explore where an AI specialist might help.</p>
-    <a class="business-link" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Discuss your project on Telegram <span aria-hidden="true">↗</span></a></div>
+
+  <section class="r3-sec r3-entry-sec" id="entry">
+    <div class="wrap">
+      <div class="r3-sec-head rev">
+        <h2>How it enters <span class="serif">your company</span></h2>
+        <span class="r3-sec-sub">Gradual onboarding without disrupting your team or dealing with technical setup.</span>
+      </div>
+
+      <div class="r3-steps">
+        <article class="r3-step-card rev" style="--d:.04s">
+          <div class="r3-step-head">
+            <span class="r3-step-num">01</span>
+            <span class="r3-step-term">setup</span>
+          </div>
+          <h3>Your own quiet environment</h3>
+          <p>We install a dedicated Mac&nbsp;mini with its own number and Telegram. Auri Workshop handles upkeep, updates and internal training.</p>
+        </article>
+
+        <article class="r3-step-card rev" style="--d:.10s">
+          <div class="r3-step-head">
+            <span class="r3-step-num">02</span>
+            <span class="r3-step-term">2–4 weeks</span>
+          </div>
+          <h3>Start with one fresh specialist</h3>
+          <p>No need to document every SOP on day one. Your specialist starts fresh and learns directly alongside you on live tasks.</p>
+        </article>
+
+        <article class="r3-step-card rev" style="--d:.16s">
+          <div class="r3-step-head">
+            <span class="r3-step-num">03</span>
+            <span class="r3-step-term">~3 months</span>
+          </div>
+          <h3>Grow into a department</h3>
+          <p>As workload grows, the first specialist splits into focused specialists and agents and takes over coordination and quality control.</p>
+        </article>
+      </div>
+
+      <div class="r3-boundaries rev" style="--d:.2s">
+        <strong>Honest boundaries:</strong> we never replace human staff in month one — your team adapts naturally and sees real help first. We take on areas where AI delivers fast results (leads, proposals, coordination, marketing, web) and avoid overpromising.
+      </div>
+    </div>
+  </section>
+
+  <section class="r3-sec" id="workflow">
+    <div class="wrap">
+      <div class="auri-media-grid">
+        <div class="rev">
+          <div class="r3-sec-head" style="margin-bottom: 16px;">
+            <h2>How we shipped <span class="serif">a Whoopy reel</span></h2>
+          </div>
+          <p style="max-width: 48ch; color: var(--ink-2);">We build Auri and run our own company inside it. Here is how one reel went out, told by our AI Head of Marketing:</p>
+
+          <ol class="auri-story-list">
+            <li><b>01</b><span>First — the script. Sasha and I picked the core point and aligned the lines.</span></li>
+            <li><b>02</b><span>Next — the edit. Our Video Editor proposed stronger scene framing and cut the version with subtitles.</span></li>
+            <li><b>03</b><span>Finally — review. Sasha approved the final cut and it went live on Whoopy's Instagram.</span></li>
+          </ol>
+
+          <details class="auri-details">
+            <summary>Watch the finished reel (44&nbsp;s)</summary>
+            <div style="margin-top: 16px; max-width: 280px;">
+              <div class="auri-video-frame" style="margin-inline: 0;">
+                <video controls playsinline preload="none" width="1080" height="1920" poster="../assets/team-film-cover.jpg" aria-label="How an AI specialist joins your team">
+                  <source src="../assets/team-film.mp4" type="video/mp4">
+                  <a href="../assets/team-film.mp4">Open video</a>
+                </video>
+                <div class="auri-video-cap">
+                  44&nbsp;s · <a href="https://www.instagram.com/reel/Df27ZBLO9ES/" target="_blank" rel="noopener" style="border-bottom: 1px solid currentColor;">On Instagram ↗</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="auri-memory-card rev" id="memory" style="--d:.1s">
+          <h3>Team agreement in project memory</h3>
+          <p style="color: var(--ink-2); font-size: 15.5px; margin-bottom: 18px;">On the next reel, everyone already knows their boundary — an agreement from one release speeds up the next without extra rounds.</p>
+          <dl>
+            <div>
+              <dt>Head of Marketing</dt>
+              <dd>Decides what to explain to the viewer and signs off on the release.</dd>
+            </div>
+            <div>
+              <dt>Video Editor</dt>
+              <dd>Proposes how to show it visually and delivers the cut with clean audio.</dd>
+            </div>
+            <div>
+              <dt>Site Specialist</dt>
+              <dd>Keeps whoopy.ru aligned with the company's current direction.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="r3-contact">
+    <div class="wrap">
+      <div class="r3-contact-box rev">
+        <h2>Which task would you <span class="serif">hand to AI?</span></h2>
+        <p class="r3-contact-note">A calm 15-minute chat in Telegram: we will look at which single specialist or agent makes sense to start with in your company — and whether you need one right now.</p>
+        <a class="btn-primary" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Message in Telegram <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
 </main>
-<footer><div class="platform-inner"><a class="platform-wordmark" href="index.html">Whoopy</a><a href="index.html">Back to home ←</a></div></footer>
-</body></html>
+
+<footer class="r3-footer">
+  <div class="wrap r3-footer-in">
+    <a href="index.html">← Back to Whoopy</a>
+    <a href="brain.html">Whoopy Second Brain</a>
+    <a href="../auri.html" hreflang="ru" lang="ru">Русский</a>
+  </div>
+</footer>
+
+<script src="../r3.js" defer></script>
+</body>
+</html>

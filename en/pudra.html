@@ -1,162 +1,224 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pudra — the orders aren’t taken by a person — Whoopy</title>
-<meta name="description" content="An AI specialist out of the second brain, turned outward to face an artisan patisserie’s customers.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=PT+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../page.css">
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pudra — artisan bakery orders handled by AI — Whoopy</title>
+  <meta name="description" content="Pudra is an AI specialist that replies to customers of Artem Kirilovsky's Moscow bakery, calculates delivery and takes orders through to payment.">
+  <link rel="alternate" href="../pudra.html" hreflang="ru">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../r3.css">
 </head>
-<body><div role="note" lang="en" style="box-sizing:border-box;padding:12px 18px;background:#fff3ce;color:#3d3213;font:14px/1.4 system-ui,sans-serif;text-align:center">Earlier English edition · not updated to match the Russian preview.</div>
+<body>
+<div class="grain" aria-hidden="true"></div>
 
-<!-- Rebuilt 06.08.2026 to mirror the current Russian pudra.html: client →
-     problem → bot → how this could be useful to you. The old English page
-     (static cover chat, "This is not a bakery bot" pull quote, "What
-     changed" axis, "Why we show this one") is gone — none of that exists
-     in the Russian source anymore. The mailing-bot section (four broadcast
-     types + how it learns from its own broadcasts) is new here; the old
-     English page never had it. -->
-
-<div class="bar">
-  <div class="bar-in">
-    <a class="back" href="index.html">← back</a>
-    <a class="lang" href="../pudra.html" hreflang="ru" lang="ru">RU</a>
-  </div>
-</div>
-
-<article class="page tone-pudra">
-  <div class="kind">Who we built for</div>
-  <h1>At the patisserie, the orders aren’t taken by a person</h1>
-
-  <div class="demo">
-    <div class="grid-bg"></div>
-    <div class="demo-chat" id="demoChat"></div>
-  </div>
-
-  <h2>Client</h2>
-  <p>Artyom Kirilovskiy is a pastry chef and the founder of <a href="https://www.kirilovskiy.ru/" target="_blank" rel="noopener">an artisan patisserie</a> in Moscow. Five years in, his own workshop, a team, supply to cafés and restaurants. His signature piece is sourdough panettone: three days from starter to box, and those three days can’t be rushed.</p>
-
-  <p>Everything about his business already works: a website with a catalogue, delivery across Moscow and the country, production running smoothly. This isn’t someone who "needs automation" — it’s a craftsman with a business that already runs.</p>
-
-  <h2>Problem</h2>
-  <p>The website handles a simple purchase: pick a box, pay, receive it. But an artisan patisserie doesn’t live off a box on a shelf — it lives off conversation. "Will this feed ten people?", "Can you leave out the nuts?", "Do you deliver to Kazan?", "Can you have it ready by Saturday?" A catalogue doesn’t answer questions like these.</p>
-
-  <p>So part of every order was closed by a person — by hand, in chat. And it all came down to that one person: a question would arrive at midnight, the answer came in the morning, and by then the customer had already ordered from whoever answered first.</p>
-
-  <h2>The specialist</h2>
-  <p>We built Pudra for incoming messages — an AI specialist that carries that same conversation through to a paid order. That’s what it looks like — the recording above.</p>
-
-  <div class="belt">
-    <div class="belt-item">
-      <div class="belt-art">
-        <div class="checker"></div>
-        <div class="loop">
-          <div class="msg them">Got anything for tomorrow?</div>
-          <div class="msg us">Yes, ready by 2pm</div>
-          <div class="msg them">How do I pay?</div>
-          <div class="msg us">Sending a QR code</div>
-        </div>
-      </div>
-      <div class="belt-cap">
-        <b>Runs itself</b>
-        <span>Answers, calculates, places the order. Calls the owner in only when it can’t handle something itself.</span>
-      </div>
-    </div>
-
-    <div class="belt-item">
-      <div class="belt-art">
-        <div class="checker"></div>
-        <div class="pay">
-          <div class="pay-row"><b>address</b><span>Moscow, Presnya</span></div>
-          <div class="pay-row"><b>delivery</b><span>courier, Saturday — 490 ₽</span></div>
-          <div class="pay-row"><b>total due</b><span>4,890 ₽</span></div>
-          <div class="qr"></div>
-        </div>
-      </div>
-      <div class="belt-cap">
-        <b>Calculates and takes payment</b>
-        <span>Delivery to the address, a QR code in chat, payment checked — no person involved.</span>
-      </div>
+<header class="r3-bar">
+  <div class="r3-bar-in">
+    <a class="r3-brand" href="index.html#clients"><span aria-hidden="true">←</span> All cases</a>
+    <div class="r3-bar-actions">
+      <a class="r3-lang" href="../pudra.html" hreflang="ru" lang="ru">RU</a>
+      <a class="r3-write-pill" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Message us</a>
     </div>
   </div>
+</header>
 
-  <p class="demo-note note-hint">Cards expand on hover</p>
+<main>
+  <section class="case-hero tone-pudra">
+    <div class="wrap">
+      <p class="case-kicker">Client case · Artem Kirilovsky Bakery · orders</p>
+      <h1>Bakery orders handled <span class="serif">without manual chat</span></h1>
+      <p class="case-lead">Artem Kirilovsky is a pastry chef and founder of an <a href="https://www.kirilovskiy.ru/" target="_blank" rel="noopener" style="color: var(--accent); border-bottom: 1px solid rgba(94,61,120,.35);">artisan bakery</a> in Moscow. His sourdough panettone takes three days to bake, while incoming customer conversations are now handled by Pudra — from first question to confirmed payment.</p>
 
-  <div class="cards">
-    <div class="card"><div class="card-in">
-      <b>Places the order</b><em>on its own, start to finish</em>
-      <p>Collects the items, the occasion, the date and the address, and writes the order into the patisserie’s database — from there it goes straight into 1C. Not into a chat thread where someone later has to go hunting for it.</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Calculates delivery</b><em>courier and CDEK</em>
-      <p>Takes the customer’s address and works out the real cost: courier within Moscow or CDEK nationwide. States the time and the price right in the conversation, before the order is placed.</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Takes payment</b><em>a QR code in chat</em>
-      <p>Sends a QR code for instant bank transfer straight into the chat and checks the payment status itself. No one asks the customer "did you pay?" or checks a bank statement by hand.</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Updated with plain words</b><em>no admin panel</em>
-      <p>The owner types "Napoleon cake is now 3,200" — and in the very next conversation it quotes the new price. No control panel, no "email the developer."</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Remembers the customer</b><em>orders and tastes</em>
-      <p>Keeps a history of orders and preferences: what they bought, for what occasion, what didn’t work. A regular customer doesn’t have to explain themselves from scratch every time.</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Calls in a person</b><em>when it doesn’t know</em>
-      <p>It doesn’t make up an answer. It hands the conversation to a person and leaves them the full thread — no need to work out what was said. Same with failures: a payment doesn’t go through, delivery falls through — the bot writes to the owner itself and asks for help.</p>
-    </div></div></div>
+      <div class="artifact-stage">
+        <div class="artifact-panel rev">
+          <div class="artifact-head">
+            <span>Customer conversation</span>
+            <span>handled by Pudra</span>
+          </div>
+          <div class="artifact-chat">
+            <div class="artifact-msg them">Hello! I'd like a cake for Saturday, around ten guests</div>
+            <div class="artifact-msg us">Good evening! A 2 kg cake fits ten guests well. Which filling do you prefer — chocolate, berry or classic?</div>
+            <div class="artifact-msg them">Chocolate, no nuts. Can you deliver to Presnya by 14:00?</div>
+            <div class="artifact-msg us">Yes, Saturday by 14:00 works. Moscow courier is 490 RUB, total 4,890 RUB. Sending a payment QR code now.</div>
+          </div>
+          <div class="artifact-head" style="border-top: 1px solid var(--line); border-bottom: 0; padding: 12px 0 0;">
+            <span>Replies at midnight and rush hour</span>
+            <span>calls a human when unsure</span>
+          </div>
+        </div>
 
-  <h2>The marketing bot</h2>
-  <p>The second specialist faces the other direction — toward people who’ve already bought something. The owner doesn’t build the mailing list by hand or export spreadsheets: they say what they want to say, and the bot helps work out who to send it to and in what words.</p>
+        <div class="artifact-panel is-summary rev" style="--d:.1s">
+          <div class="artifact-head">
+            <span>Order card in database</span>
+            <span>synced to ERP</span>
+          </div>
+          <dl class="summary-rows">
+            <div class="summary-row">
+              <dt>Item &amp; notes</dt>
+              <dd>Chocolate cake · 2 kg (10 guests) · strictly nut-free</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Delivery</dt>
+              <dd>Moscow, Presnya · Saturday courier by 14:00 · 490 RUB</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Payment</dt>
+              <dd>4,890 RUB · instant QR sent in chat</dd>
+            </div>
+          </dl>
+          <div class="summary-verdict">
+            <span>Payment verified automatically</span>
+            <span class="mono">→ to kitchen</span>
+          </div>
+        </div>
+      </div>
+      <p class="artifact-caption">Sample dialogue and structured order card generated by Pudra.</p>
+    </div>
+  </section>
 
-  <p>There are four kinds of broadcast, and they form a ladder from "the same message to everyone" to "something different for each person."</p>
+  <section class="r3-sec" style="padding-top: 24px;">
+    <div class="wrap">
+      <div class="compare-grid">
+        <div class="compare-col rev">
+          <h2>Before</h2>
+          <ul>
+            <li>The website handled standard boxes, but real questions ("enough for ten?", "nut-free?", "can it reach Kazan?") all landed in manual chats.</li>
+            <li>A message arrived at midnight, the reply went out in the morning — and the buyer had already ordered elsewhere.</li>
+            <li>Order details and payment checks had to be copied out of messengers by hand.</li>
+          </ul>
+        </div>
+        <div class="compare-col is-after rev" style="--d:.08s">
+          <h2>After</h2>
+          <ul>
+            <li>Pudra replies immediately at any hour, clarifying weight, filling, occasion and address.</li>
+            <li>Calculates local courier or nationwide shipping, sends a QR code and verifies payment on its own.</li>
+            <li>The order goes straight into the bakery database while the owner steps in only when genuinely needed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="cards">
-    <div class="card"><div class="card-in">
-      <b>A ready text</b><em>the same for everyone</em>
-      <p>The owner gives the text — it goes out to the whole list as is, a photo included if there’s one. This is a plain announcement: we’ve opened, we’ve moved, we’re working through the holidays.</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Personalised bulk</b><em>a different letter for each</em>
-      <p>One occasion — "seasonal strawberries" — but each message is written separately: with that person’s tastes, their past orders, their own way of being addressed. One topic, a hundred different letters.</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Targeted</b><em>only to those it fits</em>
-      <p>The bot picks out who this is worth offering to — "people who order for children’s parties" — and writes only to them. The owner sets how strict the selection is; in a test of five people, three received the letter.</p>
-    </div></div><div class="card"><div class="card-in">
-      <b>Individual offer</b><em>its own discount for each</em>
-      <p>The top step: the bot picks a product from the catalogue for that specific person and builds an offer around them. Not "20% off everything," but "here’s this, for you, and here’s why."</p>
-    </div></div></div>
+  <section class="r3-sec r3-entry-sec">
+    <div class="wrap">
+      <div class="r3-sec-head rev">
+        <h2>What Pudra <span class="serif">handles</span></h2>
+        <span class="r3-sec-sub">The full order loop: conversation → delivery → payment → customer memory → plain-text updates.</span>
+      </div>
 
-  <p>Before sending, it shows what the message will look like and how many people will get it. It sends only after approval — never on its own.</p>
+      <div class="skill-grid">
+        <article class="skill-card rev" style="--d:.03s">
+          <span class="skill-tag">01 · order</span>
+          <h3>Closes the order</h3>
+          <p>Collects items, occasion, date and address and writes the order straight into the bakery database instead of burying it in chat.</p>
+        </article>
 
-  <h2>It learns from its own broadcasts</h2>
-  <p>After sending, the bot comes back and checks what came of it — for every recipient separately. It doesn’t take a purchase on faith: it checks the orders that came in during the three days after the message and ties them back to it.</p>
+        <article class="skill-card rev" style="--d:.06s">
+          <span class="skill-tag">02 · logistics</span>
+          <h3>Calculates delivery</h3>
+          <p>Takes the customer's address and calculates real courier or parcel rates and timing before checkout.</p>
+        </article>
 
-  <div class="steps">
-    <div class="step"><b>1 · Sent</b>The campaign went out, each recipient gets their own line</div>
-    <div class="step"><b>2 · Watched</b>Who replied, who bought, who stayed silent, who got annoyed</div>
-    <div class="step"><b>3 · Wrote down the lesson</b>And the next message is written with it in mind</div>
+        <article class="skill-card rev" style="--d:.09s">
+          <span class="skill-tag">03 · payment</span>
+          <h3>Confirms payment</h3>
+          <p>Sends a payment QR right in chat and verifies settlement automatically — no manual bank statement checks.</p>
+        </article>
+
+        <article class="skill-card rev" style="--d:.12s">
+          <span class="skill-tag">04 · no admin panel</span>
+          <h3>Updated in plain words</h3>
+          <p>The owner simply messages "Napoleon is 3,200 now" and the next conversation uses the updated price. No developers required.</p>
+        </article>
+
+        <article class="skill-card rev" style="--d:.15s">
+          <span class="skill-tag">05 · memory</span>
+          <h3>Remembers regulars</h3>
+          <p>Keeps past orders and preferences so returning customers never have to repeat their tastes from scratch.</p>
+        </article>
+
+        <article class="skill-card rev" style="--d:.18s">
+          <span class="skill-tag">06 · boundary</span>
+          <h3>Calls a human</h3>
+          <p>Never invents answers: hands edge cases or payment glitches to the owner with the full thread attached.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="r3-sec">
+    <div class="wrap">
+      <div class="r3-sec-head rev">
+        <h2>Second specialist: <span class="serif">outreach &amp; learning</span></h2>
+        <span class="r3-sec-sub">Faces returning customers: helps decide who to write to and what to say, sending only after the owner approves.</span>
+      </div>
+
+      <div class="tier-grid">
+        <article class="skill-card rev">
+          <span class="skill-tag">tier 1 · broadcast</span>
+          <h3>Ready announcement</h3>
+          <p>The owner shares a note and it goes out as-is with an optional photo: new opening, holiday hours or a seasonal drop.</p>
+        </article>
+        <article class="skill-card rev" style="--d:.05s">
+          <span class="skill-tag">tier 2 · personal scale</span>
+          <h3>Personalised broadcast</h3>
+          <p>One occasion ("seasonal strawberries"), written individually around each customer's past orders and tastes.</p>
+        </article>
+        <article class="skill-card rev" style="--d:.10s">
+          <span class="skill-tag">tier 3 · selective</span>
+          <h3>Targeted selection</h3>
+          <p>Picks only the buyers for whom the offer makes sense — for example, families ordering for children's birthdays.</p>
+        </article>
+        <article class="skill-card rev" style="--d:.15s">
+          <span class="skill-tag">tier 4 · tailored</span>
+          <h3>Individual offer</h3>
+          <p>Selects a specific product from the catalogue and explains why it fits that exact buyer.</p>
+        </article>
+      </div>
+
+      <div class="case-prose rev" style="margin-top: 48px;">
+        <h2>Learns from its own campaigns</h2>
+        <p>Three days after sending, the specialist matches real incoming orders back to each recipient and updates its playbook. Four rules it discovered on its own:</p>
+      </div>
+
+      <ul class="rules-board rev" style="--d:.08s">
+        <li><b>on price</b><span>Show before/after framing up front to disarm price hesitation before it arises.</span></li>
+        <li><b>on details</b><span>State weight, filling and shelf life right in the message instead of waiting for questions.</span></li>
+        <li><b>on people</b><span>Automatically exclude anyone who previously reacted poorly to frequent messages.</span></li>
+        <li><b>on timing</b><span>Tie offers to the customer's own occasion date rather than a generic end-of-week deadline.</span></li>
+      </ul>
+
+      <div class="case-prose rev" style="margin-top: 48px;">
+        <h2>Where this fits your business</h2>
+        <p>If your business lives on conversation — custom requests, clarifications, "can we do it this way?" — a specialist carries the first loop through to payment and brings you in only where you are needed. The same pattern fits custom workshops, salons and bespoke studios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="r3-contact">
+    <div class="wrap">
+      <div class="r3-contact-box rev">
+        <h2>Need a specialist on <span class="serif">incoming chats?</span></h2>
+        <p class="r3-contact-note">A calm 15-minute chat in Telegram: we will look at which single specialist or agent makes sense to start with in your company — and whether you need one right now.</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;">
+          <a class="btn-primary" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Message in Telegram <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn-quiet" href="auri.html">More about Auri →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="r3-footer">
+  <div class="wrap r3-footer-in">
+    <a href="index.html">← Back to Whoopy</a>
+    <a href="shifts.html">Next case: shift schedule at Stories Lounge →</a>
   </div>
+</footer>
 
-  <p>Here’s what it worked out on its own, word for word — nobody wrote it these rules:</p>
-
-  <ul>
-    <li><b>on price</b><span>Showing "was / now" heads off the "too expensive" objection before it’s even raised</span></li>
-    <li><b>on the product</b><span>State the weight, the filling and the shelf life right in the message, without waiting to be asked</span></li>
-    <li><b>on people</b><span>Leave out of the next broadcast anyone who’s complained before about getting too many messages</span></li>
-    <li><b>on discounts</b><span>Tie a discount to the person’s own occasion date, not to the end of the week</span></li>
-  </ul>
-
-  <p>The lessons build up separately for each kind of broadcast: the first one is already on its twenty-third revision.</p>
-
-  <h2>How this could be useful to you</h2>
-  <p>If your business lives on conversation — questions in chat, clarifications, "could you do it like this" — you probably already know what happens next: you need to answer fast, and there’s only one of you. The specialist takes that conversation on and carries it through to a paid order, bringing you in only where it genuinely needs you. It doesn’t have to be a patisserie: a custom-order craftsperson, a salon booking appointments, a tailor fitting a dress — all of them have to talk a customer into a purchase too.</p>
-
-  <div class="end">
-    <a class="door" href="https://t.me/mr_nobode" target="_blank" rel="noopener">I want one of these</a>
-    <p style="margin-top: 20px"><a href="auri.html">Explore Auri →</a></p>
-  </div>
-</article>
-
-<script src="demo-pudra.js"></script>
+<script src="../r3.js" defer></script>
 </body>
 </html>
