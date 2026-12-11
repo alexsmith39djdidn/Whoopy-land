@@ -1,146 +1,99 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <script>document.documentElement.classList.add('js')</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>График смен в Stories Lounge — Whoopy</title>
-  <meta name="description" content="ИИ-специалист ведёт график смен в Stories Lounge: распределяет сотрудников по дням и позициям и следит, чтобы ни одна смена не осталась пустой.">
-  <link rel="alternate" href="en/shifts.html" hreflang="en">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="r3.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смены ставит не управляющий — Whoopy</title>
+<meta name="description" content="ИИ-специалист ведёт график смен в заведении: расстановка по дням и позициям, контроль закрытых смен.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="r3-bar">
-  <div class="r3-bar-in">
-    <a class="r3-brand" href="index.html#clients"><span aria-hidden="true">←</span> Ко всем кейсам</a>
-    <div class="r3-bar-actions">
-      <a class="r3-lang" href="en/shifts.html" hreflang="en" lang="en">EN</a>
-      <a class="r3-write-pill" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать</a>
-    </div>
+<div class="bar">
+  <div class="bar-in">
+    <a class="back" href="index.html">← ко всему</a>
+    <a class="lang" href="en/shifts.html" hreflang="en" lang="en">EN</a>
   </div>
-</header>
+</div>
 
-<main>
-  <!-- ── Первый экран: живое окно в вещь (матрица смен + сводка) ── -->
-  <section class="case-hero">
-    <div class="wrap">
-      <p class="case-kicker">Кому сделали · Stories Lounge · смены</p>
-      <h1>Смены сотрудников ставит <span class="serif">не&nbsp;управляющий</span></h1>
-      <p class="case-lead">В&nbsp;Stories Lounge зал, бар, кухня и&nbsp;хостес работают посменно. Каждый день недели должен быть закрыт по&nbsp;всем позициям&nbsp;— теперь эту расстановку держит отдельный ИИ-специалист, у&nbsp;которого это единственная задача.</p>
+<!-- ⚠️ Саша: страница собрана на том, что ты назвал 04.08.2026 — «бот контроль
+     и расстановка смен сотрудников в ресторане», заведение Stories Lounge.
+     Механику (откуда брал данные о людях, куда писал, как узнавал о заменах)
+     я не выдумывала — допишем, когда расскажешь. -->
+<article class="page tone-blue">
+  <div class="kind">Кому сделали</div>
+  <h1>Смены сотрудников ставит не управляющий</h1>
+  <!-- Строка .meta снята 05.08.2026 по аудиту Саши — «это убери, оно
+       лишнее, и так везде можно убрать». Служебная картотечная пометка:
+       читатель её не читает, а первый экран она удлиняет. -->
 
-      <div class="artifact-stage">
-        <div class="artifact-panel is-dark rev">
-          <div class="artifact-head">
-            <span>Недельная сетка смен</span>
-            <span>ведёт специалист</span>
-          </div>
-          <div class="shifts-board" role="img" aria-label="Сетка смен по позициям зал, бар, кухня и хостес с понедельника по воскресенье; в пятницу на кухне отмечена найденная замена">
-            <div class="mini-sh-row"><b></b><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
-            <div class="mini-sh-row"><b>зал</b><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-            <div class="mini-sh-row"><b>бар</b><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-            <div class="mini-sh-row"><b>кухня</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="fix"></i><i class="on"></i><i class="on"></i></div>
-            <div class="mini-sh-row"><b>хостес</b><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-          </div>
-          <div class="artifact-head" style="border-top: 1px solid var(--dark-line); border-bottom: 0; padding: 12px 0 0;">
-            <span>строка&nbsp;— позиция · столбец&nbsp;— день</span>
-            <span style="color: var(--ok-soft);">● пт · кухня: замена</span>
-          </div>
-        </div>
-
-        <div class="artifact-panel is-summary rev" style="--d:.1s">
-          <div class="artifact-head">
-            <span>Сводка управляющему</span>
-            <span>Telegram · утро</span>
-          </div>
-          <dl class="summary-rows">
-            <div class="summary-row">
-              <dt>Заполненность недели</dt>
-              <dd>Все 4&nbsp;позиции распределены; пустые окна подсвечены заранее, а&nbsp;не&nbsp;в&nbsp;день смены.</dd>
-            </div>
-            <div class="summary-row">
-              <dt>Контроль замен</dt>
-              <dd>Пятница, кухня&nbsp;— дыра поймана за&nbsp;два дня до&nbsp;смены и&nbsp;закрыта заменой.</dd>
-            </div>
-            <div class="summary-row">
-              <dt>Единая картина</dt>
-              <dd>Вся расстановка лежит в&nbsp;одном месте, а&nbsp;не&nbsp;в&nbsp;голове управляющего и&nbsp;десятке переписок.</dd>
-            </div>
-          </dl>
-          <div class="summary-verdict">
-            <span>Неделя собрана · дыр в&nbsp;зале нет</span>
-            <span class="mono">4&nbsp;позиции</span>
-          </div>
-        </div>
+  <div class="cov">
+    <div class="grid-bg"></div>
+    <div class="shift">
+      <div class="sh-row sh-head">
+        <b></b>
+        <span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
       </div>
-      <p class="artifact-caption">Пример сетки смен и&nbsp;контроля расстановки.</p>
-    </div>
-  </section>
-
-  <!-- ── Контраст До / После ────────────────────────────── -->
-  <section class="r3-sec" style="padding-top: 24px;">
-    <div class="wrap">
-      <div class="compare-grid">
-        <div class="compare-col rev">
-          <h2>До</h2>
-          <ul>
-            <li>График вёл управляющий&nbsp;— между залом, поставщиками и&nbsp;текучкой, вечером и&nbsp;на&nbsp;бегу.</li>
-            <li>Расстановка держалась в&nbsp;его голове и&nbsp;разрозненных сообщениях сотрудников.</li>
-            <li>Дыру в&nbsp;смене замечали в&nbsp;день смены&nbsp;— в&nbsp;очереди у&nbsp;бара и&nbsp;в&nbsp;отзывах на&nbsp;следующее утро.</li>
-          </ul>
-        </div>
-        <div class="compare-col is-after rev" style="--d:.08s">
-          <h2>После</h2>
-          <ul>
-            <li>Сменами занимается ИИ-специалист, у&nbsp;которого это единственная работа.</li>
-            <li>Он расставляет сотрудников по&nbsp;дням и&nbsp;позициям и&nbsp;держит график целиком.</li>
-            <li>Расстановка видна заранее, а&nbsp;управляющий перестаёт тушить пожары в&nbsp;день выхода.</li>
-          </ul>
-        </div>
+      <div class="sh-row">
+        <b>зал</b>
+        <i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+      </div>
+      <div class="sh-row">
+        <b>бар</b>
+        <i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+      </div>
+      <div class="sh-row">
+        <b>кухня</b>
+        <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="fix"></i><i class="on"></i><i class="on"></i>
+      </div>
+      <div class="sh-row">
+        <b>хостес</b>
+        <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
       </div>
     </div>
-  </section>
-
-  <!-- ── Главная мысль и продолжение сотрудничества ─────── -->
-  <section class="r3-sec" style="padding-top: 16px;">
-    <div class="wrap">
-      <blockquote class="r3-pull rev">
-        <span class="serif">График перестал жить в&nbsp;голове одного человека.</span> Когда расстановка лежит целиком перед глазами, пустая смена находится за&nbsp;два дня до&nbsp;выхода, а&nbsp;не&nbsp;в&nbsp;час пик у&nbsp;бара.
-      </blockquote>
-
-      <div class="case-prose rev" style="margin-top: 48px; --d:.08s">
-        <h2>Что было дальше</h2>
-        <p>После запуска специалиста по&nbsp;сменам владелец Stories Lounge пришёл за&nbsp;вторым&nbsp;— <a href="hiring.html">специалистом для&nbsp;первичного собеседования кандидатов</a>. Именно так мы и&nbsp;предпочитаем расти с&nbsp;клиентами: сначала одно понятное дело, и&nbsp;только когда оно заработало&nbsp;— следующее.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Финал ──────────────────────────────────────────── -->
-  <section class="r3-contact">
-    <div class="wrap">
-      <div class="r3-contact-box rev">
-        <h2>Какую рутину хотите <span class="serif">передать ИИ?</span></h2>
-        <p class="r3-contact-note">Короткий разговор на&nbsp;15&nbsp;минут в&nbsp;Telegram: разберём, с&nbsp;какого одного спеца или&nbsp;агента вообще есть смысл начать в&nbsp;вашей компании&nbsp;— и&nbsp;нужен&nbsp;ли он вам сейчас.</p>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;">
-          <a class="btn-primary" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать в Telegram <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn-quiet" href="auri.html">Подробнее об&nbsp;Auri →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="r3-footer">
-  <div class="wrap r3-footer-in">
-    <a href="index.html">← На главную Whoopy</a>
-    <a href="hiring.html">Следующий кейс: первичное собеседование →</a>
+    <span class="stamp-cov">график ведёт специалист</span>
   </div>
-</footer>
+  <!-- Хвост «Настоящий график заведения мы не публикуем» снят 05.08.2026:
+       это оправдание перед вопросом, которого читатель не задавал. Первая
+       половина осталась — она не извиняется, а объясняет, как читать схему. -->
+  <p class="demo-note">Строка — позиция, столбец — день, пустая ячейка — смена без человека.</p>
 
-<script src="r3.js" defer></script>
+  <!-- Страница перестроена 05.08.2026 под общий план клиентских страниц,
+       заданный Сашей: Клиент → Проблема → Бот → Чем полезно вам.
+       Последнего раздела здесь нет намеренно, его же слово: «у бота по сменам
+       не ставь, почему он может быть вам полезен, так как он очень узкий».
+       Специалист делает одну вещь — натянутый абзац о пользе только ослабил
+       бы честный узкий кейс.
+       Фактов о клиенте у меня мало (Саша назвал заведение и суть работы,
+       механику не рассказывал) — поэтому разделы короткие. Его правило того
+       же дня: «если текста про клиента или бота немного, просто напиши
+       немного и всё». -->
+  <h2>Клиент</h2>
+  <!-- ⚠️ Город снят 06.08.2026 по слову Саши: место клиента не наше дело
+       называть. Вместо города сюда идёт ссылка на их телеграм — ждём её
+       от Саши, у него есть контакт. Пока имя стоит без ссылки. -->
+  <p>Stories Lounge — заведение, где люди работают посменно: зал, бар, кухня, хостес. Каждый день недели должен быть закрыт по всем позициям, и это отдельная работа, которую никто не считает работой.</p>
+
+  <h2>Проблема</h2>
+  <p>График вёл управляющий — между залом, поставщиками и всем остальным, вечером и на бегу. Расстановка держалась в его голове, а дыру в смене замечали в день смены. Видно её не в таблице, а в зале: в очереди у бара и в отзыве на следующее утро.</p>
+
+  <h2>Бот</h2>
+  <!-- Имя заведения вернулось в текст 05.08.2026: раньше оно стояло только в
+       строке .meta, а её сняли по аудиту — и страница-кейс осталась вообще без
+       клиента. Кейс без имени доказывает вдвое меньше. -->
+  <p>Мы создали ИИ-специалиста, который занимается сменами и больше ничем: расставляет людей по дням и позициям и держит график целиком — так, чтобы ни одна смена не осталась без человека. Теперь этим занят тот, у кого это единственная работа, а расстановка лежит вся и её видно.</p>
+
+  <p>Этому же заведению мы сделали <a href="hiring.html">второго специалиста — он проводит собеседования</a>. Владелец заказал его сам, после первого.</p>
+
+  <div class="end">
+    <!-- ⚠️ href подставить: прямая ссылка на Сашу -->
+    <a class="door" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать</a>
+    <p style="margin-top: 20px"><a href="auri.html">Подробнее об Auri →</a></p>
+  </div>
+</article>
+
 </body>
 </html>

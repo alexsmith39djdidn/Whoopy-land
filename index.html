@@ -1,428 +1,299 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <script>document.documentElement.classList.add('js')</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Whoopy — ИИ-сотрудники и второй мозг компании</title>
-  <meta name="description" content="Изобретаем и внедряем ИИ-сотрудников и агентов для бизнеса — на отдельном Mac mini, в вашем Telegram, от одного специалиста до отдела.">
-  <link rel="alternate" href="en/index.html" hreflang="en">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="r3.css">
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<!-- Класс js ставится до отрисовки: всё, что появляется вылетом (.rev),
+     прячется ТОЛЬКО когда скрипты работают. Без него страница отдаётся
+     обычной статикой — весь текст на месте, просто без анимации.
+     Заведено 06.08.2026: судья-«самоделка» нашёл, что .rev держал
+     opacity:0 безусловно, и при любом сбое page.js/home.js (сеть,
+     блокировщик, ошибка в скрипте) страница оставалась пустой навсегда. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whoopy — второй мозг компании</title>
+<meta name="description" content="Второй мозг — управляющий центр компании. Первый такой мозг мы собрали себе: Whoopy управляется им с июня 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Onest подрезан до двух весов: 300 и 600 были подключены, но в вёрстке
+     нигде не используются — только 400 и 500. Плюс заведён PT Mono.
+     Служебный моноширинный до этого был системным (ui-monospace → SF Mono
+     на Mac, Consolas на Windows, что попало на Linux), а в нём у нас стоит
+     не только цифра, но и КИРИЛЛИЦА: «44 файла своей памяти». То есть на
+     чужой машине эта строка набиралась бы неизвестно чем. PT Mono — тот же
+     дом, что Onest по духу (ParaType, кириллица спроектирована, а не
+     дорисована), один вес, 16 КБ на оба алфавита. -->
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css?v=2609">
+<style>.to-products{color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:2px;display:inline-flex;gap:7px}.to-products::after{content:'→';transition:transform .25s var(--ease)}.to-products:hover::after{transform:translateX(4px)}</style>
+<link rel="stylesheet" href="night-2511.css">
+<link rel="stylesheet" href="showcase-3011.css">
+<link rel="stylesheet" href="home-3011-r2.css">
 </head>
-<body>
-<div class="grain" aria-hidden="true"></div>
+<body class="home-r2">
 
-<header class="r3-bar">
-  <div class="r3-bar-in">
-    <a class="r3-brand" href="#top"><span class="r3-brand-dot" aria-hidden="true"></span>Whoopy</a>
-    <nav class="r3-nav-links" aria-label="Разделы сайта">
-      <a href="#made">Auri</a>
-      <a href="#entry">Как заходит</a>
-      <a href="#clients">Кейсы</a>
-      <a href="#think">Мысли</a>
-      <a href="#social">Где мы</a>
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Whoopy</a>
+
+    <nav class="nav">
+      <a class="lang" href="en/index.html" hreflang="en" lang="en">EN</a>
+      <!-- ⚠️ href подставить: прямая ссылка на Сашу -->
+      <a class="write" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать</a>
     </nav>
-    <div class="r3-bar-actions">
-      <a class="r3-lang" href="en/index.html" hreflang="en" lang="en">EN</a>
-      <a class="r3-write-pill" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать</a>
-    </div>
   </div>
+</div>
+
+<!-- ── Оглавление точками ───────────────────────────────── -->
+<nav class="dots" id="dots" aria-label="Разделы главной">
+  <a href="#top" data-t="Начало" aria-label="Начало"></a>
+  <a href="#made" data-t="Что сделали" aria-label="Что сделали"></a>
+  <a href="#clients" data-t="Кому сделали" aria-label="Кому сделали"></a>
+  <a href="#think" data-t="Что думаем" aria-label="Что думаем"></a>
+  <a href="#went" data-t="Куда ходили" aria-label="Куда ходили"></a>
+  <a href="#social" data-t="Где читать" aria-label="Где читать"></a>
+  <a href="#write" data-t="Написать" aria-label="Написать"></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
+  <h1 aria-label="Этой компанией управляет второй мозг">Этой компанией<br><span class="lockline">управляет <span class="swap" id="swap" data-words="второй мозг|ИИ"><span class="hold">второй мозг</span><span class="live" id="swapLive">второй мозг</span></span></span></h1>
+  <p class="lead">Мы создали Auri для работы с ИИ-специалистами. Они помогают нам вести сайт и выпускать ролики, а материалы и решения остаются в проекте.</p>
+  <a class="home-entry" href="auri.html">Как работает Auri <span aria-hidden="true">→</span></a>
 </header>
 
 <main>
-  <!-- ── Первый экран: ясность за 5 секунд ──────────────── -->
-  <section class="r3-hero" id="top">
-    <div class="wrap">
-      <div class="r3-hero-inner">
-        <div class="r3-kicker">
-          <span class="r3-kicker-dot" aria-hidden="true"></span>
-          <span>Лаборатория Whoopy · Mac mini + Telegram</span>
+<section class="sec made" id="made"><div class="wrap">
+  <div class="head rev"><h2>Что сделали</h2><span class="sub">Программа Auri и внутренняя работа Whoopy</span></div>
+  <div class="made-showcase">
+    <a class="made-project rev" href="auri.html">
+      <div class="made-visual made-capture">
+        <img src="assets/auri-interface.jpg" alt="Список специалистов и папок в демонстрационном интерфейсе Auri" width="1080" height="1350" loading="lazy" decoding="async">
+      </div>
+      <div class="cap">
+        <h3>Auri</h3>
+        <p class="made-note">Демонстрационный интерфейс · пример данных</p>
+        <p class="desc">Поручите специалисту дело и вернитесь к нему позже. Материалы и прошлые решения остаются в проекте.</p>
+        <span class="made-link">узнать об Auri <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="made-project rev" href="brain.html">
+      <div class="made-visual made-brain">
+        <div class="made-diagram">
+          <div class="made-planning">Планирование<small>План, проекты и задачи команды</small></div>
+          <ul class="made-departments" aria-label="Отделы">
+            <li>Маркетинг</li>
+            <li>Автоматизация</li>
+            <li>Бухгалтерия</li>
+            <li>Юридический</li>
+          </ul>
         </div>
-        <h1>Этой компанией управляет <span class="serif">второй мозг</span></h1>
-        <p class="r3-lead">Изобретаем и&nbsp;внедряем ИИ-сотрудников и&nbsp;агентов для&nbsp;бизнеса&nbsp;— на&nbsp;отдельном Mac&nbsp;mini, в&nbsp;вашем Telegram, от&nbsp;одного специалиста до&nbsp;отдела.</p>
+      </div>
+      <div class="cap">
+        <h3>Второй мозг Whoopy</h3>
+        <p class="made-note">Схема работы компании</p>
+        <p class="desc">Планирование, проекты и отделы внутри Whoopy. Показываем, как мы организовали совместную работу людей и ИИ.</p>
+        <span class="made-link">открыть разбор <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
+</div></section>
 
-        <div class="r3-distinction">
-          <div class="r3-dist-item">
-            <span class="r3-dist-label">Агент</span>
-            <p>Закрывает одну конкретную повторяемую задачу&nbsp;— быстро, по&nbsp;регламенту и&nbsp;без&nbsp;лишних шагов.</p>
+<section class="sec clients" id="clients">
+  <div class="wrap">
+    <div class="head rev">
+      <h2>Кому сделали</h2>
+      <!-- 05.08.2026, аудит Саши: «тут тоже надпись немного странная». Была
+           «то же самое, что получают наши клиенты» — заголовок спрашивает
+           КОМУ, а подпись отвечала ЧТО, и вместе они читались как оговорка.
+           Новая подпись отвечает на то возражение, ради которого этот раздел
+           и стоит на странице: «вы себе построили, а чужой компании сможете?» -->
+      <span class="sub">Три задачи, которые мы помогли решить</span>
+    </div>
+
+    <div class="rail case-grid">
+      <a class="thing rev" style="--d:.05s" href="pudra.html">
+        <div class="shot big light">
+          <div class="grid-bg"></div>
+          <!-- В карточке 3 реплики из шести. Раздел стал лентой на три работы,
+               карточка ужалась втрое (380 px против прежних 685), и полный
+               диалог срезался рамкой сверху и снизу. Замеряла по факту:
+               в 16/10 при такой ширине помещаются три реплики по две строки,
+               четвёртая уже вылезает. Переписка целиком — на pudra.html,
+               куда карточка и ведёт -->
+          <div class="chat">
+            <div class="msg them">Здравствуйте! Хочу торт на субботу</div>
+            <div class="msg us">На сколько человек и какая начинка?</div>
+            <div class="msg them">Человек на десять, шоколадный</div>
           </div>
-          <div class="r3-dist-item">
-            <span class="r3-dist-label">Специалист</span>
-            <p>Сотрудник в&nbsp;команде с&nbsp;памятью и&nbsp;ответственностью: учится в&nbsp;живой работе и&nbsp;управляет агентами.</p>
+          <div class="typeline"><span class="cursor"></span></div>
+        </div>
+        <div class="cap">
+          <h3>Заказы в кондитерской</h3><p class="night-demo-caption">Пример диалога</p>
+          <!-- Строка «Кондитерская Артёма, Москва — работает» была тут
+               отдельным .st-рядом — сняла её вместе с остальными, но факт
+               (единственное на сайте имя настоящего клиента) не потерян,
+               а вплетён в начало абзаца ниже -->
+          <p class="desc">Пудра отвечает покупателям кондитерской Артёма Кириловского и уточняет детали заказа, например размер торта и начинку.</p>
+          <p class="more">открыть переписку целиком</p>
+        </div>
+      </a>
+
+      <!-- 04.08.2026: заглушка «Здесь встанет второй» снята — место больше не
+           пустое. Саша назвал две работы, которых на сайте не было: смены и
+           найм в Stories Lounge (тот самый клиент, что заказал сначала одного
+           бота, а следом второго). Клиентов двое, работ три — считаем по
+           работам, потому что раздел про сделанное, а не про счёт заказчиков. -->
+      <a class="thing rev" style="--d:.15s" href="shifts.html">
+        <div class="shot big">
+          <div class="grid-bg"></div>
+          <div class="shift">
+            <div class="sh-row sh-head">
+              <b></b>
+              <span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+            </div>
+            <div class="sh-row">
+              <b>зал</b>
+              <i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+            <div class="sh-row">
+              <b>бар</b>
+              <i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+            <div class="sh-row">
+              <b>кухня</b>
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="fix"></i><i class="on"></i><i class="on"></i>
+            </div>
+            <div class="sh-row">
+              <b>хостес</b>
+              <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
           </div>
         </div>
-
-        <div class="r3-hero-actions">
-          <a class="btn-primary" href="auri.html">Как работает Auri <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn-quiet" href="#social">Понаблюдать изнутри <span aria-hidden="true">↓</span></a>
+        <div class="cap">
+          <h3>График смен в Stories Lounge</h3><p class="night-demo-caption">Пример графика</p>
+          <p class="desc">В Stories Lounge ИИ-специалист распределяет сотрудников по дням и рабочим позициям.</p>
+          <p class="more">посмотреть, как устроен график</p>
         </div>
+      </a>
+
+      <a class="thing rev" style="--d:.25s" href="hiring.html">
+        <div class="shot big light">
+          <div class="grid-bg"></div>
+          <!-- Три реплики из пяти и короче, чем на внутренней странице, — по той
+               же мерке, что у соседней карточки. Целиком — на hiring.html -->
+          <div class="chat">
+            <div class="msg us">Где работали последний год?</div>
+            <div class="msg them">Бармен, полтора года, кофейня на Никольской</div>
+            <div class="msg us">Что делали в час пик, когда очередь?</div>
+          </div>
+          <div class="typeline"><span class="cursor"></span></div>
+        </div>
+        <div class="cap">
+          <h3>Первичное собеседование</h3><p class="night-demo-caption">Пример интервью</p>
+          <p class="desc">ИИ-специалист задаёт кандидатам вопросы об опыте и передаёт итог беседы владельцу Stories Lounge.</p>
+          <p class="more">открыть интервью целиком</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="wrap home-editorial">
+<section class="sec think" id="think">
+  <div class="wrap">
+    <div class="head rev">
+      <h2>Что думаем</h2>
+      <span class="sub">разборы о том, как устроена работа компании — и почему мы делаем именно так</span>
+    </div>
+
+    <div class="rail thought-grid">
+
+      <a class="thing rev" style="--d:.05s" href="think-reason.html">
+        <div class="night-thought night-lock" aria-hidden="true"><canvas data-thought="lock"></canvas><svg viewBox="0 0 200 160"><path d="M65 73V52a35 35 0 0 1 70 0v21"/><rect x="49" y="72" width="102" height="69" rx="20"/><path d="M100 96v20"/><path class="night-break" d="M129 24l15 -11m-5 29 18 -2"/></svg></div>
+        <div class="cap">
+          <h3>Запрет живёт дольше причины</h3>
+          <p class="kind">разбор · 3 минуты</p>
+          <p class="desc">В каждой компании есть «так у нас нельзя», за которым давно ничего нет. Мы нашли такое у себя — и записал его не человек.</p>
+          <span class="more">читать</span>
+        </div>
+      </a>
+
+      <a class="thing rev" style="--d:.12s" href="think-one-at-a-time.html">
+        <div class="night-thought night-steps" aria-hidden="true"><canvas data-thought="steps"></canvas><svg viewBox="0 0 200 160"><path d="M37 130h40V95h40V60h43"/><circle cx="37" cy="130" r="9"/><circle cx="77" cy="95" r="9"/><circle cx="117" cy="60" r="9"/><circle cx="160" cy="60" r="11"/></svg></div>
+        <div class="cap">
+          <h3>По одному делу за раз</h3>
+          <p class="kind">как мы работаем · 3 минуты</p>
+          <p class="desc">Владельцы уже не спрашивают, может ли ИИ. Они спрашивают, доделаем ли мы. Вот как мы на это отвечаем.</p>
+          <span class="more">читать</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec went" id="went">
+  <div class="wrap">
+    <div class="head rev">
+      <h2>Куда ходили</h2>
+    </div>
+
+    <div class="trip">
+      <div class="shot trip-shot rev" style="--d:.05s">
+        <div class="grid-bg"></div>
+        <img src="assets/kiberdom-2708.jpg" alt="Слава от Whoopy на площадке CyberLink Fest в Кибердоме, 27 августа 2026" loading="lazy" width="1100" height="1466">
+      </div>
+      <div class="cap trip-cap rev" style="--d:.12s">
+        <h3>CyberLink Fest · Кибердом, Москва</h3>
+        <p class="when">27 августа 2026</p>
+        <p class="desc">Первый выход Whoopy на площадку — ездил Слава. По делу: технологии, живые проекты, никакого официоза. Будем ездить дальше.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+</div>
 
-  <!-- ── Что сделали: две авторские живые сцены ─────────── -->
-  <section class="r3-sec" id="made">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>Что <span class="serif">сделали</span></h2>
-        <span class="r3-sec-sub">Сначала построили систему себе&nbsp;— программа Auri и&nbsp;живая команда внутри Whoopy.</span>
-      </div>
-
-      <div class="r3-made-grid">
-        <!-- Сцена 1: живая микро-сцена команды Auri -->
-        <a class="r3-showcase-card rev" href="auri.html" style="--d:.04s">
-          <div class="r3-stage auri-scene">
-            <div class="auri-scene-top">
-              <div class="auri-scene-title">
-                <span>Auri · ночной цикл Whoopy</span>
-              </div>
-              <span class="auri-live-badge"><i aria-hidden="true"></i>в работе</span>
-            </div>
-
-            <div class="auri-flow" data-auri-flow>
-              <div class="auri-step is-active">
-                <span class="auri-step-time">22:40</span>
-                <div class="auri-step-body">
-                  <strong>Глава маркетинга</strong>
-                  <span>Передала бриф ролика и&nbsp;разбор главной в&nbsp;проект</span>
-                </div>
-                <span class="auri-step-tag">принято</span>
-              </div>
-              <div class="auri-step">
-                <span class="auri-step-time">23:18</span>
-                <div class="auri-step-body">
-                  <strong>Монтажёрка</strong>
-                  <span>Собрала сцену с&nbsp;чистым звуком и&nbsp;субтитрами</span>
-                </div>
-                <span class="auri-step-tag">в работе</span>
-              </div>
-              <div class="auri-step">
-                <span class="auri-step-time">00:12</span>
-                <div class="auri-step-body">
-                  <strong>Спец по сайту</strong>
-                  <span>Обновила whoopy.ru и&nbsp;проверила на&nbsp;390 / 1440</span>
-                </div>
-                <span class="auri-step-tag">в памяти</span>
-              </div>
-            </div>
-
-            <div class="auri-scene-foot">
-              <span>проект: Маркетинг Whoopy</span>
-              <span>решения и&nbsp;файлы остаются в&nbsp;папке</span>
-            </div>
-          </div>
-
-          <div class="r3-cap">
-            <h3>Auri</h3>
-            <p class="r3-desc">Программа для&nbsp;работы с&nbsp;ИИ-специалистами. Поручите задачу, вернитесь позже&nbsp;— материалы и&nbsp;прошлые договорённости уже в&nbsp;проекте.</p>
-            <span class="r3-more">Открыть страницу Auri <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <!-- Сцена 2: дизайнерская схема реального Whoopy -->
-        <a class="r3-showcase-card rev" href="brain.html" style="--d:.12s">
-          <div class="r3-stage brain-scene">
-            <div class="brain-layer-label">
-              <span>Архитектура Whoopy</span>
-              <span>4 живые роли</span>
-            </div>
-
-            <div class="brain-arch" role="img" aria-label="Схема реальной команды Whoopy: Глава компании, Глава маркетинга, Монтажёрка и Спец по сайту, опора — Мастерская Auri">
-              <div class="arch-node is-head">
-                <strong>Глава компании <span class="arch-pill">контур</span></strong>
-                <small>Общая память, план недели, контроль и&nbsp;сверка с&nbsp;основателем</small>
-              </div>
-              <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-node is-accent">
-                <strong>Глава маркетинга <span class="arch-pill">отдел</span></strong>
-                <small>Смыслы, контент-план, брифы и&nbsp;приёмка выпусков</small>
-              </div>
-              <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-branch">
-                <div class="arch-leaf arch-node">
-                  <strong>Монтажёрка</strong>
-                  <small>Ролики, сцены, звук</small>
-                </div>
-                <div class="arch-leaf arch-node">
-                  <strong>Спец по сайту</strong>
-                  <small>Дизайн, код, whoopy.ru</small>
-                </div>
-              </div>
-              <div class="arch-support">
-                <strong>Мастерская Auri</strong>
-                <span>порядок · обучение · инструменты</span>
-              </div>
-            </div>
-
-            <div class="brain-layer-label">
-              <span>память + протоколы + Notion</span>
-              <span>живой контур</span>
-            </div>
-          </div>
-
-          <div class="r3-cap">
-            <h3>Второй мозг Whoopy</h3>
-            <p class="r3-desc">Как на&nbsp;самом деле устроена наша команда из&nbsp;людей и&nbsp;ИИ: вертикаль, память проектов и&nbsp;ритм ночной работы.</p>
-            <span class="r3-more">Открыть разбор устройства <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
+<section class="sec social" id="social">
+  <div class="wrap">
+    <div class="head rev"><h2>Где мы</h2></div>
+    <div class="home-channels">
+      <article class="home-channel rev">
+        <div class="channel-heading">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16l24-9-4 22-8-6-4 5-1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Telegram</h3>
+        </div>
+        <p>Здесь можно обсудить рабочую задачу.</p>
+        <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="home-channel rev">
+        <div class="channel-heading">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="5.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+          <h3>Instagram</h3>
+        </div>
+        <p>Короткие ролики о работе с ИИ и о том, как мы делаем Auri.</p>
+        <div class="channel-links">
+          <a href="https://www.instagram.com/mr_nobode_/" target="_blank" rel="noopener">Саша <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/whoopy_ai/" target="_blank" rel="noopener">Whoopy <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
     </div>
-  </section>
-
-  <!-- ── Как это заходит в вашу компанию (3 шага) ───────── -->
-  <section class="r3-sec r3-entry-sec" id="entry">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>Как это заходит <span class="serif">в&nbsp;компанию</span></h2>
-        <span class="r3-sec-sub">Без резкой ломки процессов и&nbsp;обещаний магии&nbsp;— три спокойных шага.</span>
-      </div>
-
-      <div class="r3-steps">
-        <article class="r3-step-card rev" style="--d:.04s">
-          <div class="r3-step-head">
-            <span class="r3-step-num">01</span>
-            <span class="r3-step-term">старт</span>
-          </div>
-          <h3>Своя среда без&nbsp;боли</h3>
-          <p>Ставим отдельный Mac&nbsp;mini, заводим свой номер и&nbsp;Telegram или&nbsp;Max. Вам не&nbsp;нужно разбираться в&nbsp;коде и&nbsp;настройках&nbsp;— за&nbsp;порядком и&nbsp;обучением внутри следит Мастерская Auri.</p>
-        </article>
-
-        <article class="r3-step-card rev" style="--d:.10s">
-          <div class="r3-step-head">
-            <span class="r3-step-num">02</span>
-            <span class="r3-step-term">2–4 недели</span>
-          </div>
-          <h3>Один «нулевой» специалист</h3>
-          <p>Не нужно в&nbsp;первый день загружать всю базу знаний компании. Первый ИИ-сотрудник заходит в&nbsp;команду с&nbsp;чистого листа и&nbsp;учится в&nbsp;живой работе на&nbsp;ваших реальных задачах.</p>
-        </article>
-
-        <article class="r3-step-card rev" style="--d:.16s">
-          <div class="r3-step-head">
-            <span class="r3-step-num">03</span>
-            <span class="r3-step-term">~3 месяца</span>
-          </div>
-          <h3>Рост до&nbsp;отдела</h3>
-          <p>Когда первый специалист освоился и&nbsp;тянет много задач, он делится на&nbsp;узких спецов и&nbsp;агентов, а&nbsp;сам становится их&nbsp;руководителем и&nbsp;держит общую картину.</p>
-        </article>
-      </div>
-
-      <div class="r3-boundaries rev" style="--d:.2s">
-        <strong>Честные границы:</strong> живых сотрудников в&nbsp;первый месяц не&nbsp;увольняем&nbsp;— сначала команда привыкает и&nbsp;видит реальную пользу. Не&nbsp;обещаем магии там, где ИИ рано (например, полная работа в&nbsp;1С), а&nbsp;берём то, где он реально силён: заявки, КП, координация, маркетинг и&nbsp;сайт.
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Кому сделали (3 кейса) ─────────────────────────── -->
-  <section class="r3-sec" id="clients">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>Кому <span class="serif">сделали</span></h2>
-        <span class="r3-sec-sub">Три живые задачи, которые уже работают у&nbsp;клиентов.</span>
-      </div>
-
-      <div class="r3-cases">
-        <a class="r3-case rev" href="pudra.html" style="--d:.04s">
-          <div class="r3-case-shot">
-            <div class="mini-chat">
-              <div class="mini-msg them">Здравствуйте! Хочу торт на&nbsp;субботу</div>
-              <div class="mini-msg us">На сколько человек и&nbsp;какая начинка?</div>
-              <div class="mini-msg them">Человек на&nbsp;десять, шоколадный</div>
-            </div>
-            <div class="mini-badge-row">
-              <span>Пудра · кондитерская</span>
-              <span>диалог → заказ</span>
-            </div>
-          </div>
-          <div class="r3-cap">
-            <h3>Заказы в&nbsp;кондитерской</h3>
-            <p class="r3-case-note">Пример диалога · Артём Кириловский</p>
-            <p class="r3-desc">Пудра отвечает покупателям, уточняет вес, начинку и&nbsp;дату и&nbsp;передаёт собранный заказ кондитеру.</p>
-            <span class="r3-more">Открыть переписку <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="r3-case rev" href="shifts.html" style="--d:.10s">
-          <div class="r3-case-shot is-dark">
-            <div class="mini-shifts" aria-hidden="true">
-              <div class="mini-sh-row"><b></b><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
-              <div class="mini-sh-row"><b>зал</b><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-              <div class="mini-sh-row"><b>бар</b><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-              <div class="mini-sh-row"><b>кухня</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="fix"></i><i class="on"></i><i class="on"></i></div>
-              <div class="mini-sh-row"><b>хостес</b><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-            </div>
-          </div>
-          <div class="r3-cap">
-            <h3>График смен в&nbsp;Stories Lounge</h3>
-            <p class="r3-case-note">Пример расписания · смены</p>
-            <p class="r3-desc">ИИ-специалист распределяет сотрудников по&nbsp;дням и&nbsp;позициям и&nbsp;подхватывает замены без&nbsp;хаоса в&nbsp;чатах.</p>
-            <span class="r3-more">Как устроен график <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="r3-case rev" href="hiring.html" style="--d:.16s">
-          <div class="r3-case-shot">
-            <div class="mini-chat">
-              <div class="mini-msg us">Где работали последний год?</div>
-              <div class="mini-msg them">Бармен, 1,5&nbsp;года, кофейня на&nbsp;Никольской</div>
-              <div class="mini-msg us">Что делали в&nbsp;час пик, когда очередь?</div>
-            </div>
-            <div class="mini-badge-row">
-              <span>Stories Lounge</span>
-              <span>итог в Telegram ✓</span>
-            </div>
-          </div>
-          <div class="r3-cap">
-            <h3>Первичное собеседование</h3>
-            <p class="r3-case-note">Пример интервью и&nbsp;карточки-итога</p>
-            <p class="r3-desc">Проводит спокойный первый разговор с&nbsp;кандидатом и&nbsp;приносит владельцу короткую карточку в&nbsp;Telegram.</p>
-            <span class="r3-more">Открыть разбор кейса <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Что думаем (разборы с холстами частиц) ─────────── -->
-  <section class="r3-sec" id="think">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>Что <span class="serif">думаем</span></h2>
-        <span class="r3-sec-sub">Заметки о&nbsp;том, как устроена работа компании&nbsp;— и&nbsp;почему мы делаем именно так.</span>
-      </div>
-
-      <div class="r3-thoughts">
-        <a class="r3-thought-card rev" href="think-reason.html" style="--d:.04s">
-          <div class="r3-thought-visual night-thought" aria-hidden="true">
-            <canvas data-thought="lock"></canvas>
-            <svg viewBox="0 0 200 160"><path d="M65 73V52a35 35 0 0 1 70 0v21"/><rect x="49" y="72" width="102" height="69" rx="20"/><path d="M100 96v20"/><path d="M129 24l15 -11m-5 29 18 -2"/></svg>
-          </div>
-          <div class="r3-thought-copy">
-            <h3>Запрет живёт дольше причины</h3>
-            <p class="r3-thought-meta">разбор · 3&nbsp;минуты</p>
-            <p>В&nbsp;каждой компании есть «так у&nbsp;нас нельзя», за&nbsp;которым давно ничего нет. Мы нашли такое у&nbsp;себя&nbsp;— и&nbsp;записал его не&nbsp;человек.</p>
-          </div>
-        </a>
-
-        <a class="r3-thought-card rev" href="think-one-at-a-time.html" style="--d:.12s">
-          <div class="r3-thought-visual night-thought" aria-hidden="true">
-            <canvas data-thought="steps"></canvas>
-            <svg viewBox="0 0 200 160"><path d="M37 130h40V95h40V60h43"/><circle cx="37" cy="130" r="9"/><circle cx="77" cy="95" r="9"/><circle cx="117" cy="60" r="9"/><circle cx="160" cy="60" r="11"/></svg>
-          </div>
-          <div class="r3-thought-copy">
-            <h3>По&nbsp;одному делу за&nbsp;раз</h3>
-            <p class="r3-thought-meta">как мы работаем · 3&nbsp;минуты</p>
-            <p>Владельцы уже не&nbsp;спрашивают, может&nbsp;ли&nbsp;ИИ. Они спрашивают, доделаем&nbsp;ли мы. Вот как мы на&nbsp;это отвечаем.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Где мы: мягкий путь «Понаблюдать изнутри» ──────── -->
-  <section class="r3-sec" id="social">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>Где <span class="serif">мы</span></h2>
-        <span class="r3-sec-sub">Понаблюдать изнутри за&nbsp;тем, как работают наши ИИ-специалисты&nbsp;— без&nbsp;звонков и&nbsp;продаж.</span>
-      </div>
-
-      <div class="r3-channels">
-        <article class="r3-channel rev" style="--d:.03s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l18-7-3.5 16-5.5-4.5-3 3.5-.7-5.8z"/></svg>
-              <h3>Telegram</h3>
-            </div>
-            <p>Обсудить задачу напрямую или&nbsp;посмотреть, как&nbsp;устроена работа внутри.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://t.me/whoopyai" target="_blank" rel="noopener">Дневник лаборатории ↗</a>
-            <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.06s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-              <h3>Instagram</h3>
-            </div>
-            <p>Короткие ролики о&nbsp;живой работе с&nbsp;ИИ и&nbsp;о&nbsp;том, как мы собираем Auri.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://www.instagram.com/whoopy_ai/" target="_blank" rel="noopener">Whoopy ↗</a>
-            <a href="https://www.instagram.com/mr_nobode_/" target="_blank" rel="noopener">Саша ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.09s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.2 9.4l5 2.6-5 2.6z" fill="currentColor" stroke="none"/></svg>
-              <h3>YouTube</h3>
-            </div>
-            <p>Shorts и&nbsp;разборы систем: как&nbsp;автономная команда делает задачи без&nbsp;ручного контроля.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://www.youtube.com/channel/UCgI27Fz_qKn69i3DKOWYP4A" target="_blank" rel="noopener">Канал Whoopy ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.12s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4v10.2a3.3 3.3 0 1 1-2.5-3.2"/><path d="M14.5 6.2c1.2 1.7 2.8 2.5 4.8 2.6"/></svg>
-              <h3>TikTok</h3>
-            </div>
-            <p>Короткие фрагменты из&nbsp;лаборатории и&nbsp;реальные бизнес-приёмы, отданные ИИ.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://www.tiktok.com/@whoopy_ai" target="_blank" rel="noopener">@whoopy_ai ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.15s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.5 9.5c.4 3.4 2.2 5.4 5 5.4v-5.4m0 2.8c1.5-.1 2.7-1.1 3.3-2.8m-3.3 2.8c1.6.3 2.8 1.3 3.5 2.6"/></svg>
-              <h3>ВКонтакте</h3>
-            </div>
-            <p>Сообщество Whoopy: ролики, кейсы и&nbsp;хроника развития наших ИИ-специалистов.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://vk.ru/whoopy_ai" target="_blank" rel="noopener">vk.ru/whoopy_ai ↗</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Финал: спокойное приглашение к разговору ───────── -->
-  <section class="r3-contact" id="write">
-    <div class="wrap">
-      <div class="r3-contact-box rev">
-        <h2>Какую работу вы хотите <span class="serif">поручить ИИ?</span></h2>
-        <p class="r3-contact-note">Короткий разговор на&nbsp;15&nbsp;минут в&nbsp;Telegram: разберём, с&nbsp;какого одного спеца или&nbsp;агента вообще есть смысл начать в&nbsp;вашей компании&nbsp;— и&nbsp;нужен&nbsp;ли он вам сейчас.</p>
-        <a class="btn-primary" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать в Telegram <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer class="r3-footer">
-  <div class="wrap r3-footer-in">
-    <span>Whoopy · лаборатория ИИ-специалистов</span>
-    <a href="auri.html">Auri</a>
-    <a href="brain.html">Второй мозг Whoopy</a>
-    <a href="en/index.html" hreflang="en" lang="en">English</a>
+<footer id="write" class="home-contact">
+  <div class="wrap">
+    <div class="home-contact-copy rev">
+      <h2>Какую работу вы хотите поручить ИИ?</h2>
+      <p>Расскажите, что ваша команда делает регулярно и какой результат вам нужен. Обсудим, где пригодится Auri.</p>
+      <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </footer>
 
 <script src="thought-particles.js" defer></script>
-<script src="r3.js" defer></script>
+<script src="home.js?v=2609" onerror="document.documentElement.classList.remove('js')"></script>
+
 </body>
 </html>

@@ -1,419 +1,363 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <script>document.documentElement.classList.add('js')</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Whoopy — AI specialists and your company's second brain</title>
-  <meta name="description" content="We build and deploy AI specialists and agents for businesses — on a dedicated Mac mini, inside your Telegram, from a single specialist to a department.">
-  <link rel="alternate" href="../index.html" hreflang="ru">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../r3.css">
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<!-- Класс js ставится до отрисовки: всё, что появляется вылетом (.rev),
+     прячется ТОЛЬКО когда скрипты работают. Без него страница отдаётся
+     обычной статикой — весь текст на месте, просто без анимации.
+     Заведено 06.08.2026: судья-«самоделка» нашёл, что .rev держал
+     opacity:0 безусловно, и при любом сбое page.js/home.js (сеть,
+     блокировщик, ошибка в скрипте) страница оставалась пустой навсегда. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whoopy — the Auri platform for teams</title>
+<meta name="description" content="Each specialist has a role, project files and a record of your feedback. We’re building Auri and already use it for our own projects at Whoopy.">
+<!-- Onest подрезан до двух весов: 300 и 600 были подключены, но в вёрстке
+     нигде не используются — только 400 и 500. Плюс заведён PT Mono.
+     Служебный моноширинный до этого был системным (ui-monospace → SF Mono
+     на Mac, Consolas на Windows, что попало на Linux), а в нём у нас стоит
+     не только цифра, но и КИРИЛЛИЦА: «44 файла своей памяти». То есть на
+     чужой машине эта строка набиралась бы неизвестно чем. PT Mono — тот же
+     дом, что Onest по духу (ParaType, кириллица спроектирована, а не
+     дорисована), один вес, 16 КБ на оба алфавита. -->
+<link rel="stylesheet" href="../home.css">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../platform.css">
 </head>
-<body>
-<div class="grain" aria-hidden="true"></div>
+<body class="platform-home"><div role="note" lang="en" style="box-sizing:border-box;padding:12px 18px;background:#fff3ce;color:#3d3213;font:14px/1.4 system-ui,sans-serif;text-align:center">Earlier English edition · not updated to match the Russian preview.</div>
 
-<header class="r3-bar">
-  <div class="r3-bar-in">
-    <a class="r3-brand" href="#top"><span class="r3-brand-dot" aria-hidden="true"></span>Whoopy</a>
-    <nav class="r3-nav-links" aria-label="Site sections">
-      <a href="#made">Auri</a>
-      <a href="#entry">How it starts</a>
-      <a href="#clients">Cases</a>
-      <a href="#think">Notes</a>
-      <a href="#social">Where we are</a>
+<!-- ── Плашка ───────────────────────────────────────────── -->
+<a class="platform-skip" href="#top">Skip to content</a>
+<header class="platform-mast">
+  <div class="platform-inner">
+    <a class="platform-wordmark" href="index.html">Whoopy</a>
+    <nav aria-label="Navigation">
+      <a href="auri.html">Auri</a>
+      <a href="../index.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="mast-contact" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Discuss a project <span aria-hidden="true">↗</span></a>
     </nav>
-    <div class="r3-bar-actions">
-      <a class="r3-lang" href="../index.html" hreflang="ru" lang="ru">RU</a>
-      <a class="r3-write-pill" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Message us</a>
-    </div>
   </div>
 </header>
 
-<main>
-  <section class="r3-hero" id="top">
-    <div class="wrap">
-      <div class="r3-hero-inner">
-        <div class="r3-kicker">
-          <span class="r3-kicker-dot" aria-hidden="true"></span>
-          <span>Whoopy Lab · Mac mini + Telegram</span>
+<!-- ── Оглавление точками ───────────────────────────────── -->
+<nav class="dots" id="dots">
+  <a href="#top" data-t="Start" aria-label="Start"></a>
+  <a href="#made" data-t="Inside Whoopy" aria-label="Inside Whoopy"></a>
+  <a href="#social" data-t="Where we are" aria-label="Where we are"></a>
+  <a href="#clients" data-t="Who we built for" aria-label="Who we built for"></a>
+  <a href="#about" data-t="What we do" aria-label="What we do"></a>
+  <a href="#write" data-t="Get in touch" aria-label="Get in touch"></a>
+</nav>
+
+<!-- ── Первый экран ─────────────────────────────────────── -->
+<header class="platform-inner platform-hero" id="top" tabindex="-1">
+  <div>
+    <p class="platform-kicker">The Auri platform</p>
+    <h1>AI specialists<br><em>for your team</em></h1>
+    <p class="platform-intro">Each specialist has a role, project files and a record of your feedback. We’re building Auri and already use it for our own projects at Whoopy.</p>
+    <div class="platform-actions">
+      <a class="primary-action" href="auri.html">How Auri works <span aria-hidden="true">→</span></a>
+      <a class="text-action" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Discuss a project <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <figure class="product-screen">
+  <a class="screen-link" href="../assets/auri-interface.jpg" target="_blank" rel="noopener" aria-label="Open the full Auri interface image">
+    <img src="../assets/auri-interface.jpg" width="1080" height="1350" alt="Auri showing the AI specialists and project folders in a sample company" fetchpriority="high">
+  </a>
+  <figcaption class="screen-caption"><span>Auri 0.2.42 interface · sample data</span><a href="../assets/auri-interface.jpg" target="_blank" rel="noopener">Full image ↗</a></figcaption>
+</figure>
+</header>
+
+<!-- ── Что сделали · Boofy ──────────────────────────────── -->
+<section id="made" class="platform-inner project-work" aria-labelledby="work-title">
+  <h2 id="work-title">Inside Whoopy</h2>
+  <div class="project-work-grid">
+    <a href="auri.html#process" class="project-work-item">
+      <span class="project-work-type">The Auri team</span>
+      <h3>Who made our latest film</h3>
+      <p>Script, edit and publication. Explore each stage and watch the finished film.</p>
+      <span class="project-more">Explore the project →</span>
+    </a>
+    <a href="brain.html" class="project-work-item">
+      <span class="project-work-type">Whoopy’s second brain</span>
+      <h3>How we organise our work</h3>
+      <p>How our team began sharing work between specialists and keeping project materials together.</p>
+      <span class="project-more">Read the story →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ── Мы в соцсетях · Lumi ─────────────────────────────── -->
+<!-- ⚠️ Саша: здесь стоят макеты каналов, а не снимки. Настоящие скриншоты
+     встанут на это место, когда каналы оживут — под них уже готово. -->
+<section class="sec social" id="social">
+  <div class="wrap">
+    <div class="head rev">
+      <!-- подзаголовок снят: «четыре площадки, у каждой своя работа» —
+           ровно то, что и так видно по четырём карточкам ниже.
+           Заголовок был «Где нас можно будет читать» — будущее время прямо
+           перед разделом с клиентами читалось как признание, что нас нигде
+           нет. «Где мы» — то, как хозяин сам назвал этот блок -->
+      <h2>Where we are</h2>
+    </div>
+
+    <div class="four">
+
+      <div class="thing rev" style="--d:.05s">
+        <div class="shot">
+          <div class="grid-bg"></div>
+          <div class="chan">
+            <div class="chan-top">
+              <span class="chan-ava">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M4 16l24-9-4 22-8-6-4 5-1-8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="chan-name">Telegram</span>
+            </div>
+            <div class="chan-body">
+              <ul class="plan">
+                <li>a record of the work as it happens — including what breaks</li>
+              </ul>
+            </div>
+            <div class="chan-state">Main channel<em>our primary home</em></div>
+          </div>
         </div>
-        <h1>This company is run by a <span class="serif">second brain</span></h1>
-        <p class="r3-lead">We build and deploy AI specialists and agents for businesses — on a dedicated Mac&nbsp;mini, inside your Telegram, from one specialist to a full department.</p>
-
-        <div class="r3-distinction">
-          <div class="r3-dist-item">
-            <span class="r3-dist-label">Agent</span>
-            <p>Handles one specific repeatable task — fast, consistently, and without extra steps.</p>
-          </div>
-          <div class="r3-dist-item">
-            <span class="r3-dist-label">Specialist</span>
-            <p>A team member with memory and ownership: learns on live tasks and coordinates agents.</p>
-          </div>
-        </div>
-
-        <div class="r3-hero-actions">
-          <a class="btn-primary" href="auri.html">How Auri works <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn-quiet" href="#social">Watch from the inside <span aria-hidden="true">↓</span></a>
+        <!-- Дата под названием снята: хозяин сказал, что тут в будущем
+             встанет число подписчиков, а пока подпись — просто заголовок -->
+        <div class="cap">
+          <h3>The company channel</h3>
         </div>
       </div>
+
+      <div class="thing rev" style="--d:.12s">
+        <div class="shot">
+          <div class="grid-bg"></div>
+          <div class="chan">
+            <div class="chan-top">
+              <span class="chan-ava">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect x="3" y="7" width="26" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <path d="M14 12l7 4-7 4z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="chan-name">YouTube</span>
+            </div>
+            <div class="chan-body">
+              <ul class="plan">
+                <li>how a brain gets built — start to finish, no cuts to «and here it is»</li>
+              </ul>
+            </div>
+            <div class="chan-state">Long form<em>first film — about Pudra</em></div>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>Full breakdowns</h3>
+        </div>
+      </div>
+
+      <div class="thing rev" style="--d:.19s">
+        <div class="shot">
+          <div class="grid-bg"></div>
+          <div class="chan">
+            <div class="chan-top">
+              <span class="chan-ava">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect x="5" y="5" width="22" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <circle cx="16" cy="16" r="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <circle cx="23" cy="9" r="1.6" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="chan-name">Instagram</span>
+            </div>
+            <div class="chan-body">
+              <ul class="plan">
+                <li>short and alive — no long breakdowns here</li>
+              </ul>
+            </div>
+            <!-- Была одна карточка на профиль Саши — хозяин сказал, что
+                 будет ещё инстаграм самой компании. Пятую карточку не
+                 заводим: сетка .four держит ровно четыре, и этот раздел мы
+                 только что ужимали, чтобы влезал в экран целиком. Вместо
+                 этого одна площадка показывает оба профиля: Саша уже в
+                 работе (сплошная строка), у компании профиля ещё нет —
+                 это сказано пунктиром снизу, тем же языком, что у карточек
+                 с пометкой .pending, без единого слова оправдания -->
+            <div class="chan-state ig">
+              <div class="ig-row"><b>Whoopy</b><a class="social-destination" href="https://www.instagram.com/reel/Df27ZBLO9ES/" target="_blank" rel="noopener">Watch the Auri film ↗</a></div>
+            </div>
+          </div>
+        </div>
+        <!-- Было «Instagram» — но само слово уже стоит в шапке карточки
+             (.chan-name), подпись под картинкой его просто повторяла. У
+             соседей подпись говорит, ЧТО там, а не на какой площадке
+             («Разборы целиком», «Канал в Max»). Первая попытка — «Короткое —
+             Саша и компания» — оказалась длиннее соседних подписей и на
+             1180px (четыре карточки в ряд) переносилась на вторую строку,
+             карточка вываливалась из ряда по нижнему краю (проверила
+             iframe-замером на 1180/1000/900/700/640px). Профили и так
+             названы внутри самой карточки («Саша», «Whoopy») — подписи
+             незачем их повторять, хватает типа контента -->
+        <div class="cap">
+          <h3>Short and alive</h3>
+        </div>
+      </div>
+
+      <div class="thing rev" style="--d:.26s">
+        <div class="shot">
+          <div class="grid-bg"></div>
+          <div class="chan">
+            <div class="chan-top">
+              <span class="chan-ava">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M5 24V11.5c0-2.4 2.9-3.4 4.4-1.6L16 18l6.6-8.1c1.5-1.8 4.4-.8 4.4 1.6V24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="chan-name">Max</span>
+            </div>
+            <div class="chan-body">
+              <ul class="plan">
+                <li>the same as Telegram — where our clients actually are</li>
+              </ul>
+            </div>
+            <div class="chan-state">Presence<em>right after Telegram</em></div>
+          </div>
+        </div>
+        <div class="cap">
+          <h3>The Max channel</h3>
+        </div>
+      </div>
+
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="r3-sec" id="made">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>What we <span class="serif">built</span></h2>
-        <span class="r3-sec-sub">We built the system for ourselves first — the Auri workspace and our live AI team inside Whoopy.</span>
-      </div>
-
-      <div class="r3-made-grid">
-        <a class="r3-showcase-card rev" href="auri.html" style="--d:.04s">
-          <div class="r3-stage auri-scene">
-            <div class="auri-scene-top">
-              <div class="auri-scene-title">
-                <span>Auri · Whoopy night cycle</span>
-              </div>
-              <span class="auri-live-badge"><i aria-hidden="true"></i>active</span>
-            </div>
-
-            <div class="auri-flow" data-auri-flow>
-              <div class="auri-step is-active">
-                <span class="auri-step-time">22:40</span>
-                <div class="auri-step-body">
-                  <strong>Head of Marketing</strong>
-                  <span>Passed the video brief and homepage review into the project</span>
-                </div>
-                <span class="auri-step-tag">approved</span>
-              </div>
-              <div class="auri-step">
-                <span class="auri-step-time">23:18</span>
-                <div class="auri-step-body">
-                  <strong>Video Editor</strong>
-                  <span>Assembled the cut with clean audio and subtitles</span>
-                </div>
-                <span class="auri-step-tag">in progress</span>
-              </div>
-              <div class="auri-step">
-                <span class="auri-step-time">00:12</span>
-                <div class="auri-step-body">
-                  <strong>Site Specialist</strong>
-                  <span>Updated whoopy.ru and verified layouts at 390 / 1440</span>
-                </div>
-                <span class="auri-step-tag">in memory</span>
-              </div>
-            </div>
-
-            <div class="auri-scene-foot">
-              <span>project: Whoopy Marketing</span>
-              <span>files and decisions stay in the folder</span>
-            </div>
-          </div>
-
-          <div class="r3-cap">
-            <h3>Auri</h3>
-            <p class="r3-desc">Software for working with AI specialists. Hand over a task and come back later — materials and past decisions stay inside the project.</p>
-            <span class="r3-more">Explore Auri <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="r3-showcase-card rev" href="brain.html" style="--d:.12s">
-          <div class="r3-stage brain-scene">
-            <div class="brain-layer-label">
-              <span>Whoopy Architecture</span>
-              <span>4 active roles</span>
-            </div>
-
-            <div class="brain-arch" role="img" aria-label="Whoopy live team architecture: Head of Company, Head of Marketing, Video Editor and Site Specialist, supported by Auri Workshop">
-              <div class="arch-node is-head">
-                <strong>Head of Company <span class="arch-pill">core</span></strong>
-                <small>Shared memory, weekly plan, oversight and founder sync</small>
-              </div>
-              <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-node is-accent">
-                <strong>Head of Marketing <span class="arch-pill">dept</span></strong>
-                <small>Positioning, content plan, briefs and release review</small>
-              </div>
-              <div class="arch-stem" aria-hidden="true"></div>
-              <div class="arch-branch">
-                <div class="arch-leaf arch-node">
-                  <strong>Video Editor</strong>
-                  <small>Reels, pacing, sound</small>
-                </div>
-                <div class="arch-leaf arch-node">
-                  <strong>Site Specialist</strong>
-                  <small>Design, code, whoopy.ru</small>
-                </div>
-              </div>
-              <div class="arch-support">
-                <strong>Auri Workshop</strong>
-                <span>order · training · tools</span>
-              </div>
-            </div>
-
-            <div class="brain-layer-label">
-              <span>memory + protocols + Notion</span>
-              <span>live loop</span>
-            </div>
-          </div>
-
-          <div class="r3-cap">
-            <h3>Whoopy Second Brain</h3>
-            <p class="r3-desc">How our human and AI team actually runs day to day: reporting lines, project memory and autonomous night cycles.</p>
-            <span class="r3-more">See how it is built <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
+<!-- ── Кому сделали · Lumi ──────────────────────────────── -->
+<section class="sec clients" id="clients">
+  <div class="wrap">
+    <div class="head rev">
+      <h2>Who we built for</h2>
+      <!-- «наши клиенты» вместо «покупателям»: маркетолог заметил, что три
+           экрана подряд читатель не знает наверняка, продаётся ли это вообще
+           другим компаниям или Whoopy просто построила себе. Одно слово
+           закрывает зазор там, где перенос целого раздела стоил бы дороже -->
+      <span class="sub">Examples of our work for companies</span>
     </div>
-  </section>
 
-  <section class="r3-sec r3-entry-sec" id="entry">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>How it enters <span class="serif">your company</span></h2>
-        <span class="r3-sec-sub">No sudden disruption and no magic promises — three calm steps.</span>
-      </div>
-
-      <div class="r3-steps">
-        <article class="r3-step-card rev" style="--d:.04s">
-          <div class="r3-step-head">
-            <span class="r3-step-num">01</span>
-            <span class="r3-step-term">setup</span>
+    <div class="rail">
+      <a class="thing rev" style="--d:.05s" href="pudra.html">
+        <div class="shot big light">
+          <div class="grid-bg"></div>
+          <!-- В карточке 3 реплики из шести. Раздел стал лентой на три работы,
+               карточка ужалась втрое (380 px против прежних 685), и полный
+               диалог срезался рамкой сверху и снизу. Замеряла по факту:
+               в 16/10 при такой ширине помещаются три реплики по две строки,
+               четвёртая уже вылезает. Переписка целиком — на pudra.html,
+               куда карточка и ведёт -->
+          <div class="chat">
+            <div class="msg them">Hi! I’d like a cake for Saturday</div>
+            <div class="msg us">How many people, and what filling?</div>
+            <div class="msg them">About ten people, chocolate</div>
           </div>
-          <h3>Your own quiet environment</h3>
-          <p>We set up a dedicated Mac&nbsp;mini with its own number and Telegram. You never touch code or configs — Auri Workshop keeps everything clean and updated.</p>
-        </article>
+          <div class="typeline"><span class="cursor"></span></div>
+        </div>
+        <div class="cap">
+          <h3>The orders aren’t taken by a person</h3>
+          <!-- Строка «Кондитерская Артёма, Москва — работает» была тут
+               отдельным .st-рядом — сняла её вместе с остальными, но факт
+               (единственное на сайте имя настоящего клиента) не потерян,
+               а вплетён в начало абзаца ниже -->
+          <p class="desc">Pudra works at Artyom Kirilovskiy’s patisserie in Moscow, talking to customers and taking orders.</p>
+          <p class="more">read the whole conversation</p>
+        </div>
+      </a>
 
-        <article class="r3-step-card rev" style="--d:.10s">
-          <div class="r3-step-head">
-            <span class="r3-step-num">02</span>
-            <span class="r3-step-term">2–4 weeks</span>
+      <!-- 04.08.2026: заглушка «Здесь встанет второй» снята — место больше не
+           пустое. Саша назвал две работы, которых на сайте не было: смены и
+           найм в Stories Lounge (тот самый клиент, что заказал сначала одного
+           бота, а следом второго). Клиентов двое, работ три — считаем по
+           работам, потому что раздел про сделанное, а не про счёт заказчиков. -->
+      <a class="thing rev" style="--d:.15s" href="shifts.html">
+        <div class="shot big">
+          <div class="grid-bg"></div>
+          <div class="shift">
+            <div class="sh-row sh-head">
+              <b></b>
+              <span>mon</span><span>tue</span><span>wed</span><span>thu</span><span>fri</span><span>sat</span><span>sun</span>
+            </div>
+            <div class="sh-row">
+              <b>floor</b>
+              <i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+            <div class="sh-row">
+              <b>bar</b>
+              <i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+            <div class="sh-row">
+              <b>kitchen</b>
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="fix"></i><i class="on"></i><i class="on"></i>
+            </div>
+            <div class="sh-row">
+              <b>host</b>
+              <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
           </div>
-          <h3>Start with one fresh specialist</h3>
-          <p>No need to upload your entire knowledge base on day one. Your first AI specialist joins from scratch and learns directly on live company tasks.</p>
-        </article>
+        </div>
+        <div class="cap">
+          <h3>Staff shifts aren’t set by the manager</h3>
+          <p class="desc">At Stories Lounge the rota is handled by an AI specialist: it holds the whole schedule and makes sure no shift is left without people.</p>
+          <p class="more">see how the rota works</p>
+        </div>
+      </a>
 
-        <article class="r3-step-card rev" style="--d:.16s">
-          <div class="r3-step-head">
-            <span class="r3-step-num">03</span>
-            <span class="r3-step-term">~3 months</span>
+      <a class="thing rev" style="--d:.25s" href="hiring.html">
+        <div class="shot big light">
+          <div class="grid-bg"></div>
+          <!-- Три реплики из пяти и короче, чем на внутренней странице, — по той
+               же мерке, что у соседней карточки. Целиком — на hiring.html -->
+          <div class="chat">
+            <div class="msg us">Where did you work over the past year?</div>
+            <div class="msg them">Bartender, a year and a half, a coffee shop on Nikolskaya</div>
+            <div class="msg us">What did you do at peak hour, with a queue?</div>
           </div>
-          <h3>Grow into a department</h3>
-          <p>Once the first specialist handles a wide load, it splits into focused specialists and agents while stepping up to coordinate them.</p>
-        </article>
-      </div>
+          <div class="typeline"><span class="cursor"></span></div>
+        </div>
+        <div class="cap">
+          <h3>The interview isn’t run by a person</h3>
+          <p class="desc">A second specialist at the same venue talks to candidates itself: it runs the interview, asks the questions that matter and brings the owner a conclusion instead of a pile of applications.</p>
+          <p class="more">read the full interview</p>
+        </div>
+      </a>
 
-      <div class="r3-boundaries rev" style="--d:.2s">
-        <strong>Honest boundaries:</strong> we never replace human staff in month one — your team first gets comfortable and sees real value. We focus where AI is genuinely strong (inquiries, proposals, coordination, marketing, website) and do not promise magic where it is still too early.
-      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="r3-sec" id="clients">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>Who we <span class="serif">built for</span></h2>
-        <span class="r3-sec-sub">Three real workflows running for clients.</span>
-      </div>
+<!-- ── О компании ───────────────────────────────────────── -->
+<section class="sec about" id="about">
+  <div class="wrap"><div class="about-in rev">
+    <h2>For your company</h2>
+    <p class="signboard">What would you like an AI specialist to take on?</p>
+    <p class="lead">Tell Sasha what your team does regularly and what a good result looks like. You can discuss where Auri might fit.</p>
+    <p class="lead"><a class="to-products" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Contact us on Telegram</a></p>
+  </div></div>
+</section>
 
-      <div class="r3-cases">
-        <a class="r3-case rev" href="pudra.html" style="--d:.04s">
-          <div class="r3-case-shot">
-            <div class="mini-chat">
-              <div class="mini-msg them">Hello! I'd like a cake for Saturday</div>
-              <div class="mini-msg us">How many guests and which filling?</div>
-              <div class="mini-msg them">Around ten people, chocolate</div>
-            </div>
-            <div class="mini-badge-row">
-              <span>Pudra · bakery</span>
-              <span>chat → order</span>
-            </div>
-          </div>
-          <div class="r3-cap">
-            <h3>Bakery orders</h3>
-            <p class="r3-case-note">Sample dialogue · Artem Kirilovsky</p>
-            <p class="r3-desc">Pudra replies to customers, clarifies size, filling and date, and hands the finished order to the baker.</p>
-            <span class="r3-more">Read the dialogue <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="r3-case rev" href="shifts.html" style="--d:.10s">
-          <div class="r3-case-shot is-dark">
-            <div class="mini-shifts" aria-hidden="true">
-              <div class="mini-sh-row"><b></b><span>mon</span><span>tue</span><span>wed</span><span>thu</span><span>fri</span><span>sat</span><span>sun</span></div>
-              <div class="mini-sh-row"><b>floor</b><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-              <div class="mini-sh-row"><b>bar</b><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-              <div class="mini-sh-row"><b>kitchen</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="fix"></i><i class="on"></i><i class="on"></i></div>
-              <div class="mini-sh-row"><b>host</b><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-            </div>
-          </div>
-          <div class="r3-cap">
-            <h3>Shift schedule at Stories Lounge</h3>
-            <p class="r3-case-note">Sample schedule · shifts</p>
-            <p class="r3-desc">An AI specialist assigns staff across days and stations and resolves replacements without chat chaos.</p>
-            <span class="r3-more">See how shifts work <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-
-        <a class="r3-case rev" href="hiring.html" style="--d:.16s">
-          <div class="r3-case-shot">
-            <div class="mini-chat">
-              <div class="mini-msg us">Where did you work over the last year?</div>
-              <div class="mini-msg them">Bartender, 1.5 years, coffee shop on Nikolskaya</div>
-              <div class="mini-msg us">How do you handle a rush hour queue?</div>
-            </div>
-            <div class="mini-badge-row">
-              <span>Stories Lounge</span>
-              <span>brief in Telegram ✓</span>
-            </div>
-          </div>
-          <div class="r3-cap">
-            <h3>First-round interviews</h3>
-            <p class="r3-case-note">Sample interview and summary card</p>
-            <p class="r3-desc">Runs a calm first conversation with each applicant and delivers a short summary card to the owner's Telegram.</p>
-            <span class="r3-more">Open case breakdown <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="r3-sec" id="think">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>What we <span class="serif">think</span></h2>
-        <span class="r3-sec-sub">Field notes on how a company runs — and why we design our systems this way.</span>
-      </div>
-
-      <div class="r3-thoughts">
-        <a class="r3-thought-card rev" href="think-reason.html" style="--d:.04s">
-          <div class="r3-thought-visual night-thought" aria-hidden="true">
-            <canvas data-thought="lock"></canvas>
-            <svg viewBox="0 0 200 160"><path d="M65 73V52a35 35 0 0 1 70 0v21"/><rect x="49" y="72" width="102" height="69" rx="20"/><path d="M100 96v20"/><path d="M129 24l15 -11m-5 29 18 -2"/></svg>
-          </div>
-          <div class="r3-thought-copy">
-            <h3>A rule outlives its reason</h3>
-            <p class="r3-thought-meta">note · 3 min</p>
-            <p>Every company carries a "we don't do that here" whose original reason vanished long ago. We caught one in our own memory.</p>
-          </div>
-        </a>
-
-        <a class="r3-thought-card rev" href="think-one-at-a-time.html" style="--d:.12s">
-          <div class="r3-thought-visual night-thought" aria-hidden="true">
-            <canvas data-thought="steps"></canvas>
-            <svg viewBox="0 0 200 160"><path d="M37 130h40V95h40V60h43"/><circle cx="37" cy="130" r="9"/><circle cx="77" cy="95" r="9"/><circle cx="117" cy="60" r="9"/><circle cx="160" cy="60" r="11"/></svg>
-          </div>
-          <div class="r3-thought-copy">
-            <h3>One piece of work at a time</h3>
-            <p class="r3-thought-meta">how we work · 3 min</p>
-            <p>Founders no longer ask whether AI can do it. They ask whether we will finish it. Here is our answer.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="r3-sec" id="social">
-    <div class="wrap">
-      <div class="r3-sec-head rev">
-        <h2>Where <span class="serif">we are</span></h2>
-        <span class="r3-sec-sub">Watch our AI specialists work from the inside — no calls and no sales pitch.</span>
-      </div>
-
-      <div class="r3-channels">
-        <article class="r3-channel rev" style="--d:.03s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l18-7-3.5 16-5.5-4.5-3 3.5-.7-5.8z"/></svg>
-              <h3>Telegram</h3>
-            </div>
-            <p>Message us directly to discuss a task or see how the system works.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://t.me/whoopyai" target="_blank" rel="noopener">Lab diary ↗</a>
-            <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Message ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.06s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-              <h3>Instagram</h3>
-            </div>
-            <p>Short reels on live AI workflows and how we build Auri.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://www.instagram.com/whoopy_ai/" target="_blank" rel="noopener">Whoopy ↗</a>
-            <a href="https://www.instagram.com/mr_nobode_/" target="_blank" rel="noopener">Sasha ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.09s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.2 9.4l5 2.6-5 2.6z" fill="currentColor" stroke="none"/></svg>
-              <h3>YouTube</h3>
-            </div>
-            <p>Shorts and system breakdowns showing autonomous work in action.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://www.youtube.com/channel/UCgI27Fz_qKn69i3DKOWYP4A" target="_blank" rel="noopener">Whoopy channel ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.12s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4v10.2a3.3 3.3 0 1 1-2.5-3.2"/><path d="M14.5 6.2c1.2 1.7 2.8 2.5 4.8 2.6"/></svg>
-              <h3>TikTok</h3>
-            </div>
-            <p>Lab clips and real business workflows delegated to AI.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://www.tiktok.com/@whoopy_ai" target="_blank" rel="noopener">@whoopy_ai ↗</a>
-          </div>
-        </article>
-
-        <article class="r3-channel rev" style="--d:.15s">
-          <div>
-            <div class="r3-channel-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.5 9.5c.4 3.4 2.2 5.4 5 5.4v-5.4m0 2.8c1.5-.1 2.7-1.1 3.3-2.8m-3.3 2.8c1.6.3 2.8 1.3 3.5 2.6"/></svg>
-              <h3>VK</h3>
-            </div>
-            <p>Whoopy community: clips, cases and updates from our AI specialists.</p>
-          </div>
-          <div class="r3-channel-links">
-            <a href="https://vk.ru/whoopy_ai" target="_blank" rel="noopener">vk.ru/whoopy_ai ↗</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="r3-contact" id="write">
-    <div class="wrap">
-      <div class="r3-contact-box rev">
-        <h2>Which task would you <span class="serif">hand to AI?</span></h2>
-        <p class="r3-contact-note">A calm 15-minute chat in Telegram: we will look at which single specialist or agent makes sense to start with in your company — and whether you need one right now.</p>
-        <a class="btn-primary" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Message in Telegram <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="r3-footer">
-  <div class="wrap r3-footer-in">
-    <span>Whoopy · AI specialists lab</span>
-    <a href="auri.html">Auri</a>
-    <a href="brain.html">Whoopy Second Brain</a>
-    <a href="../index.html" hreflang="ru" lang="ru">Русский</a>
+<!-- ── Подвал · Boofy и Lumi вдвоём ─────────────────────── -->
+<footer id="write">
+  <div class="wrap">
+    <!-- ⚠️ href подставить: прямая ссылка на Сашу -->
+    <a class="door rev" href="https://t.me/mr_nobode" target="_blank" rel="noopener">Get in touch</a>
+    <!-- Строка «Отвечает Саша…» снята 03.08.2026 по его слову: у двери человек
+         решает, писать или нет, и лишняя строка держала внимание, а не отпускала. -->
+    <!-- Здесь стояла подпись «эту страницу собрал второй мозг Whoopy».
+         Снята 03.08.2026 вместе с остальными отсылками к самой странице.
+         Мысль верная, но место неверное: у двери человек решает, писать или
+         нет, — и последнее, что он читает, должно быть про него, а не про то,
+         как сделан сайт. Приём сохранён для соцсетей, где он на своём месте. -->
   </div>
 </footer>
 
-<script src="../thought-particles.js" defer></script>
-<script src="../r3.js" defer></script>
+<script src="../home.js"></script>
 </body>
 </html>
