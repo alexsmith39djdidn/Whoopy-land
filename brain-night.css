@@ -1,2 +1,313 @@
-.brain-night .cov{overflow:hidden}.brain-night .cov:before,.brain-night .cov:after{content:'';position:absolute;width:42%;height:42%;border:1px solid #86d2a521;border-radius:50%;left:29%;top:29%;pointer-events:none;animation:brain-orbit 9s ease-in-out infinite}.brain-night .cov:after{width:67%;height:67%;left:16.5%;top:16.5%;animation-delay:-4.5s}.brain-night .dia{z-index:1}.brain-night .d-c.on{animation:brain-pulse 6s ease-in-out infinite}.brain-night .d-c.on:nth-child(2){animation-delay:1.4s}@keyframes brain-orbit{0%,100%{transform:scale(.83);opacity:.15}50%{transform:scale(1.08);opacity:1}}@keyframes brain-pulse{0%,100%{border-color:#ffffff55}50%{border-color:#8bd3a3}}.brain-bridge,.brain-flow{max-width:620px;margin:64px auto;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#315f49}.brain-bridge{position:relative;background:#f4faf6;border-radius:16px;padding:32px}.brain-bridge-line{position:absolute;left:12%;right:12%;top:50%;height:1px;background:#bfd8c7}.brain-bridge span{position:relative;background:#fff;border:1px solid #c6e0cf;border-radius:50%;width:120px;height:120px;display:grid;place-items:center;font-size:16px}.brain-flow{border-top:1px solid #dedee0;border-bottom:1px solid #dedee0;padding:24px 4px;color:#4e5550}.brain-flow i{font-style:normal;color:#8ab59a}@media(max-width:700px){.brain-bridge,.brain-flow{margin:42px auto}.brain-bridge{padding:24px 12px;gap:4px}.brain-bridge span{width:82px;height:82px;font-size:13px}.brain-flow{gap:6px;font-size:14px}}@media(prefers-reduced-motion:reduce){.brain-night .cov:before,.brain-night .cov:after,.brain-night .d-c.on{animation:none}}
-@media(max-width:560px){.brain-night .cov{height:355px;max-height:none;aspect-ratio:auto}.brain-night .d-row{grid-template-columns:repeat(2,minmax(0,1fr))}.brain-night .d-c{font-size:12px;min-height:68px;padding:10px}.brain-night .d-c i{font-size:11px}}
+/* Страница «Как устроена работа в Whoopy» (brain.html) — строго в родном стиле r2.2.
+   4 фирменных световых пятна команды наверху:
+   Саша (чёрный), ИИ/Глава (фиолетовый), Кирилл (оранжевый), Слава (зелёный). */
+
+body.brain-night {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: clip;
+}
+
+/* Отключаем одиночный верхний блик из page.css — здесь свет создают 4 пятна команды */
+body.brain-night::before {
+  display: none;
+}
+
+/* Слой 4 живых пятен — фиксированно мягко сопровождает верх страницы и разъезжается по бокам при скролле */
+.team-aura {
+  --spread: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.t-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  transition: opacity .35s ease, filter .35s ease;
+}
+
+/* Саша — глубокий чернильно-чёрный (левый верх) */
+.t-orb.is-sasha {
+  width: clamp(320px, 38vw, 620px);
+  height: clamp(220px, 24vw, 390px);
+  left: 10%;
+  top: 2%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(24, 21, 28, .22) 0%,
+    rgba(24, 21, 28, .14) 26%,
+    rgba(24, 21, 28, .06) 50%,
+    rgba(24, 21, 28, .02) 66%,
+    rgba(24, 21, 28, 0) 78%
+  );
+  transform: translate3d(calc(var(--spread) * -28vw), calc(var(--spread) * -10vh), 0) rotate(-14deg);
+  opacity: calc(1 - var(--spread) * .35);
+}
+
+/* ИИ / Auri — фирменный фиолетовый (правый верх) */
+.t-orb.is-ai {
+  width: clamp(360px, 44vw, 720px);
+  height: clamp(240px, 27vw, 440px);
+  right: 8%;
+  top: 0%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(165, 118, 224, .34) 0%,
+    rgba(165, 118, 224, .23) 26%,
+    rgba(165, 118, 224, .11) 48%,
+    rgba(165, 118, 224, .03) 65%,
+    rgba(165, 118, 224, 0) 78%
+  );
+  transform: translate3d(calc(var(--spread) * 30vw), calc(var(--spread) * -8vh), 0) rotate(12deg);
+  opacity: calc(1 - var(--spread) * .3);
+}
+
+/* Кирилл — тёплый оранжевый (левый низ первого экрана) */
+.t-orb.is-kirill {
+  width: clamp(300px, 34vw, 560px);
+  height: clamp(200px, 22vw, 360px);
+  left: 16%;
+  top: 24%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(236, 146, 86, .34) 0%,
+    rgba(236, 146, 86, .22) 26%,
+    rgba(236, 146, 86, .10) 48%,
+    rgba(236, 146, 86, .03) 65%,
+    rgba(236, 146, 86, 0) 78%
+  );
+  transform: translate3d(calc(var(--spread) * -32vw), calc(var(--spread) * 14vh), 0) rotate(8deg);
+  opacity: calc(1 - var(--spread) * .32);
+}
+
+/* Слава — живой зелёный (правый низ первого экрана) */
+.t-orb.is-slava {
+  width: clamp(320px, 36vw, 600px);
+  height: clamp(210px, 23vw, 380px);
+  right: 12%;
+  top: 22%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(96, 194, 145, .36) 0%,
+    rgba(96, 194, 145, .24) 26%,
+    rgba(96, 194, 145, .11) 48%,
+    rgba(96, 194, 145, .03) 65%,
+    rgba(96, 194, 145, 0) 78%
+  );
+  transform: translate3d(calc(var(--spread) * 32vw), calc(var(--spread) * 14vh), 0) rotate(-10deg);
+  opacity: calc(1 - var(--spread) * .32);
+}
+
+/* Подсветка выбранного участника при наведении/клике по легенде */
+.team-aura.has-focus .t-orb { opacity: .28; }
+.team-aura.has-focus .t-orb.is-focused { opacity: 1; }
+
+.brain-night .bar,
+.brain-night .page {
+  position: relative;
+  z-index: 2;
+}
+
+.brain-hero {
+  margin-bottom: 32px;
+}
+
+.brain-lead {
+  max-width: 54ch;
+  color: #554e59;
+  font-size: 18px;
+  line-height: 1.55;
+  margin-top: 16px;
+}
+
+.team-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.team-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(33, 29, 36, .14);
+  background: rgba(255, 255, 255, .82);
+  color: #211d24;
+  font: 500 14px / 1.2 Onest, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.team-chip:hover {
+  border-color: rgba(33, 29, 36, .36);
+  transform: translateY(-1px);
+}
+
+.team-chip.is-active {
+  background: #211d24;
+  border-color: #211d24;
+  color: #fff;
+}
+
+.team-chip:focus-visible {
+  outline: 2px solid #74568e;
+  outline-offset: 4px;
+}
+
+.team-chip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: block;
+  flex: none;
+}
+.team-chip.is-sasha i { background: #18151c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+.team-chip.is-sasha.is-active i { background: #fff; }
+.team-chip.is-ai i { background: #a576e0; }
+.team-chip.is-kirill i { background: #ec9256; }
+.team-chip.is-slava i { background: #60c291; }
+
+.team-note {
+  margin-top: 12px;
+  min-height: 1.5em;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #4f4854;
+}
+
+/* Родная схема отделов и элементы brain.html */
+.brain-night .cov { overflow: hidden; }
+.brain-night .cov:before,
+.brain-night .cov:after {
+  content: '';
+  position: absolute;
+  width: 42%;
+  height: 42%;
+  border: 1px solid #86d2a521;
+  border-radius: 50%;
+  left: 29%;
+  top: 29%;
+  pointer-events: none;
+  animation: brain-orbit 9s ease-in-out infinite;
+}
+.brain-night .cov:after {
+  width: 67%;
+  height: 67%;
+  left: 16.5%;
+  top: 16.5%;
+  animation-delay: -4.5s;
+}
+.brain-night .dia { z-index: 1; }
+.brain-night .d-c {
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(255, 255, 255, .28);
+  color: #fff;
+}
+.brain-night .d-c.on { animation: brain-pulse 6s ease-in-out infinite; }
+.brain-night .d-c.on:nth-child(2) { animation-delay: 1.4s; }
+.brain-night .cov .stamp-cov {
+  font-size: 12px;
+  line-height: 1.35;
+  right: 20px;
+  color: rgba(255, 255, 255, .78);
+}
+
+.brain-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #536258;
+  margin-top: 10px;
+  margin-bottom: 24px;
+}
+
+@keyframes brain-orbit {
+  0%, 100% { transform: scale(.83); opacity: .15; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes brain-pulse {
+  0%, 100% { border-color: #ffffff55; }
+  50% { border-color: #8bd3a3; }
+}
+
+.brain-bridge, .brain-flow {
+  max-width: 620px;
+  margin: 56px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #315f49;
+}
+.brain-bridge {
+  position: relative;
+  background: #f4faf6;
+  border-radius: 16px;
+  padding: 32px;
+}
+.brain-bridge-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  height: 1px;
+  background: #bfd8c7;
+}
+.brain-bridge span {
+  position: relative;
+  background: #fff;
+  border: 1px solid #c6e0cf;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.brain-flow {
+  border-top: 1px solid #dedee0;
+  border-bottom: 1px solid #dedee0;
+  padding: 24px 4px;
+  color: #4e5550;
+}
+.brain-flow i { font-style: normal; color: #8ab59a; }
+
+.brain-diary {
+  margin-top: 18px;
+  font-size: 15px;
+  color: #554e59;
+}
+.brain-diary a {
+  border-bottom: 1px solid #9e8ba4;
+  padding-bottom: 2px;
+}
+.brain-diary a:hover { border-color: currentColor; color: #211d24; }
+
+@media (max-width: 700px) {
+  .t-orb { opacity: .76; }
+  .brain-bridge, .brain-flow { margin: 40px auto; }
+  .brain-bridge { padding: 24px 12px; gap: 4px; }
+  .brain-bridge span { width: 82px; height: 82px; font-size: 13px; }
+  .brain-flow { gap: 6px; font-size: 14px; }
+}
+
+@media (max-width: 560px) {
+  .brain-night .cov { height: 355px; max-height: none; aspect-ratio: auto; }
+  .brain-night .d-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brain-night .d-c { font-size: 12px; min-height: 68px; padding: 10px; }
+  .brain-night .d-c i { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-orb { transform: none !important; transition: none; }
+  .brain-night .cov:before,
+  .brain-night .cov:after,
+  .brain-night .d-c.on { animation: none; }
+}

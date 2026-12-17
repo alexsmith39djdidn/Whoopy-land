@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Программа для работы с ИИ-специалистами">
+  <meta name="description" content="Auri — программа для работы с ИИ-специалистами. Живой прототип страницы в стиле r2.2.">
   <title>Auri · Whoopy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=PT+Mono&display=swap" rel="stylesheet">
   <link rel="alternate" href="en/auri.html" hreflang="en">
   <link rel="stylesheet" href="auri-night.css">
 </head>
@@ -13,26 +16,185 @@
     <a href="index.html#made"><span aria-hidden="true">←</span> Whoopy</a>
     <a href="en/auri.html" lang="en" hreflang="en">EN</a>
   </nav>
+
   <main>
     <header class="auri-opening">
       <div class="opening-layout auri-wrap">
         <div class="opening-copy">
           <h1 class="auri-word" aria-label="Auri"><span aria-hidden="true" style="--i:0;--travel:8px">A</span><span aria-hidden="true" style="--i:1;--travel:16px">u</span><span aria-hidden="true" style="--i:2;--travel:11px">r</span><span aria-hidden="true" style="--i:3;--travel:21px">i</span></h1>
-          <p class="intro">Программа для работы с <span class="keep-together">ИИ-специалистами</span></p>
-          <p>Поручите специалисту задачу, посмотрите результат и решите, что поправить. Когда вы вернётесь к проекту, у него под рукой будут материалы и прошлые решения.</p>
+          <p class="intro">Программа для работы с&nbsp;<span class="keep-together">ИИ-специалистами</span></p>
+          <p>Поручите специалисту задачу, посмотрите результат и&nbsp;решите, что поправить. Когда вы вернётесь к&nbsp;проекту, материалы и&nbsp;прошлые решения уже на&nbsp;месте.</p>
+          <a class="opening-jump" href="#workspace">Посмотреть внутри <span aria-hidden="true">↓</span></a>
         </div>
+
         <figure class="opening-interface">
           <div class="opening-stage">
-            <img src="assets/auri-interface.jpg" alt="Список специалистов и папок в демонстрационном интерфейсе Auri" width="1080" height="1350" decoding="async" fetchpriority="high">
+            <div class="auri-mini-win" aria-label="Демонстрационное окно Auri со списком специалистов">
+              <div class="win-chrome">
+                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="win-title">Auri · Личное пространство</span>
+                <span class="win-meta">4 активных</span>
+              </div>
+              <div class="win-body mono">
+                <div class="win-section">— Закреплённые —</div>
+                <div class="win-row is-active"><span class="dot dot-violet"></span><b>Глава компании</b><em>В работе</em></div>
+                <div class="win-row"><span class="dot dot-violet"></span><b>Глава маркетинга</b><em>В работе</em></div>
+                <div class="win-section">— Специалисты —</div>
+                <div class="win-row"><span class="dot dot-green"></span><b>Спец по сайту</b><em>Готова</em></div>
+                <div class="win-row"><span class="dot dot-orange"></span><b>Монтажёрка</b><em>Готова</em></div>
+                <div class="win-row"><span class="dot dot-muted"></span><b>Клиентская поддержка</b><em>Спит</em></div>
+                <div class="win-section">— Папки проектов —</div>
+                <div class="win-row is-folder"><span>▸</span><b>Маркетинг · 2 спец.</b><em></em></div>
+                <div class="win-row is-folder"><span>▸</span><b>Сайт Whoopy · 14 файлов</b><em></em></div>
+              </div>
+              <div class="win-foot mono">
+                <span>Enter открыть</span>
+                <span>/ поиск</span>
+                <span>[n] Специалист</span>
+              </div>
+            </div>
           </div>
-          <figcaption>Демонстрационный интерфейс Auri · пример данных.</figcaption>
+          <figcaption>Демонстрационный интерфейс Auri · прокрутите вниз, чтобы раскрыть окно.</figcaption>
         </figure>
       </div>
     </header>
 
+    <!-- ── Сцена разворота окна Auri на весь экран + живой рабочий стол ── -->
+    <section class="auri-theatre" id="workspace" aria-labelledby="workspace-title">
+      <div class="theatre-sticky">
+        <div class="auri-wrap theatre-head">
+          <div>
+            <h2 id="workspace-title">Как это работает внутри</h2>
+            <p class="theatre-sub">Окно разворачивается в&nbsp;рабочее пространство команды: поручение, совместная работа специалистов и&nbsp;память проекта.</p>
+          </div>
+          <div class="theatre-tabs" role="tablist" aria-label="Этапы работы в Auri">
+            <button type="button" class="theatre-tab is-active" role="tab" aria-selected="true" data-step="0">01 Поручение</button>
+            <button type="button" class="theatre-tab" role="tab" aria-selected="false" data-step="1">02 Рабочий стол</button>
+            <button type="button" class="theatre-tab" role="tab" aria-selected="false" data-step="2">03 Память</button>
+          </div>
+        </div>
+
+        <div class="theatre-stage-shell">
+          <div class="theatre-window" id="theatreWindow" data-step="0">
+            <div class="win-chrome win-chrome-lg">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win-title mono" id="winTitleText">✦ Auri · Глава маркетинга · проект «Выпуск ролика и сайта»</span>
+              <span class="win-pill mono" id="winPillText">Шаг 1 из 3 · Поручение</span>
+            </div>
+
+            <div class="theatre-viewport">
+              <!-- Сцена 0: Поручение в терминале Auri -->
+              <div class="theatre-scene is-active" data-scene="0" role="tabpanel">
+                <div class="term-stream mono">
+                  <div class="term-meta">
+                    <span class="term-brand">✦ Auri</span>
+                    <span class="term-sep">·</span>
+                    <span>Глава маркетинга</span>
+                    <span class="term-sep">·</span>
+                    <span class="term-ok">контекст проекта загружен</span>
+                  </div>
+                  <div class="term-prompt">
+                    <span class="term-arrow">&gt;</span>
+                    <p>Собери короткий ролик про&nbsp;работу команды и&nbsp;обнови страницу Auri на&nbsp;сайте. Сохрани итог в&nbsp;проекте.</p>
+                  </div>
+                  <div class="term-log">
+                    <div class="log-item"><span class="log-tag">память</span><span>Открыла <code>00 Проект.md</code> и&nbsp;прошлые договорённости команды — стиль «Белая комната», без&nbsp;шаблонов.</span></div>
+                    <div class="log-item"><span class="log-tag">план</span><span>Разбила дело на&nbsp;два потока: сценарий и&nbsp;монтаж — Монтажёрке, вёрстка и&nbsp;проверка — Спецу по&nbsp;сайту.</span></div>
+                    <div class="log-item is-accent"><span class="log-tag">передача</span><span>Открываю рабочий стол команды и&nbsp;отправляю задачи в&nbsp;окна специалистов…</span></div>
+                  </div>
+                </div>
+                <aside class="term-aside">
+                  <p class="aside-kicker">Что происходит в этот момент</p>
+                  <h3>Вы ставите задачу обычными словами</h3>
+                  <p>Не&nbsp;нужно каждый раз объяснять контекст компании: специалист сам открывает паспорт проекта и&nbsp;видит, что уже согласовано.</p>
+                </aside>
+              </div>
+
+              <!-- Сцена 1: Живой рабочий стол совместной работы -->
+              <div class="theatre-scene" data-scene="1" role="tabpanel">
+                <div class="desktop-grid">
+                  <article class="desk-pane is-violet">
+                    <header class="pane-head mono">
+                      <span class="dot dot-violet"></span>
+                      <b>Глава маркетинга</b>
+                      <em>координирует</em>
+                    </header>
+                    <div class="pane-body mono">
+                      <p class="pane-line"><span>19:10</span> Сценарий готов (44 с). Монтажёрке — собрать кадры и&nbsp;субтитры.</p>
+                      <p class="pane-line"><span>19:11</span> Спецу по&nbsp;сайту — обновить блок на&nbsp;<code>auri.html</code> и&nbsp;проверить 3 ширины.</p>
+                      <p class="pane-status">→ ждёт готовый ролик и&nbsp;превью</p>
+                    </div>
+                  </article>
+
+                  <article class="desk-pane is-orange">
+                    <header class="pane-head mono">
+                      <span class="dot dot-orange"></span>
+                      <b>Монтажёрка</b>
+                      <em>собирает видео</em>
+                    </header>
+                    <div class="pane-body mono">
+                      <p class="pane-line"><span>19:14</span> Приняла сценарий. Предлагаю начать с&nbsp;живого кадра, а&nbsp;не с&nbsp;титра.</p>
+                      <p class="pane-line"><span>19:26</span> Собрала <code>team-film.mp4</code> и&nbsp;монтажный лист в&nbsp;папке проекта.</p>
+                      <p class="pane-status is-done">✓ готово · передано в&nbsp;проект</p>
+                    </div>
+                  </article>
+
+                  <article class="desk-pane is-green">
+                    <header class="pane-head mono">
+                      <span class="dot dot-green"></span>
+                      <b>Спец по сайту</b>
+                      <em>обновляет сайт</em>
+                    </header>
+                    <div class="pane-body mono">
+                      <p class="pane-line"><span>19:28</span> Подхватила <code>team-film.mp4</code>, собрала превью в&nbsp;стиле <code>r2.2</code>.</p>
+                      <p class="pane-line"><span>19:34</span> Проверила 1440 / 768 / 390 — без&nbsp;швов и&nbsp;переполнений.</p>
+                      <p class="pane-status is-done">✓ готово к&nbsp;просмотру</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="desktop-bus mono">
+                  <span class="bus-live">●</span>
+                  <span>Специалисты обмениваются файлами и&nbsp;решениями напрямую в&nbsp;общем проекте — вы видите ход работы и&nbsp;принимаете итог.</span>
+                </div>
+              </div>
+
+              <!-- Сцена 2: Память и возврат к проекту -->
+              <div class="theatre-scene" data-scene="2" role="tabpanel">
+                <div class="term-stream mono">
+                  <div class="term-meta">
+                    <span class="term-brand">✦ Auri</span>
+                    <span class="term-sep">·</span>
+                    <span>Папка проекта «Выпуск ролика и сайта»</span>
+                    <span class="term-sep">·</span>
+                    <span class="term-ok">сохранено</span>
+                  </div>
+                  <div class="memory-files">
+                    <div class="mfile"><b>00 Проект.md</b><span>цель, стиль, договорённость ролей</span></div>
+                    <div class="mfile"><b>team-film.mp4</b><span>готовый ролик · 44 с · принят</span></div>
+                    <div class="mfile"><b>auri.html</b><span>обновлённая страница · проверена на 3 ширинах</span></div>
+                    <div class="mfile"><b>Колея · итоги</b><span>решения этого выпуска — основа для следующего</span></div>
+                  </div>
+                </div>
+                <aside class="term-aside">
+                  <p class="aside-kicker">Через неделю</p>
+                  <h3>Следующая задача начнётся не&nbsp;с&nbsp;нуля</h3>
+                  <p>Когда вы вернётесь за&nbsp;новым роликом или&nbsp;разделом, специалисты уже помнят ваши правки, стиль и&nbsp;распределение ролей.</p>
+                </aside>
+              </div>
+            </div>
+
+            <div class="win-progress" aria-hidden="true">
+              <span class="win-progress-fill" id="winProgressFill"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="auri-wrap auri-chapter intro-film-layout" aria-labelledby="intro-film-title">
       <div class="chapter-copy">
-        <h2 id="intro-film-title">Знакомство с Auri</h2>
+        <h2 id="intro-film-title">Знакомство с&nbsp;Auri</h2>
+        <p>Короткий живой показ: как выглядит работа со&nbsp;специалистами в&nbsp;программе на&nbsp;реальных задачах Whoopy.</p>
       </div>
       <figure class="intro-video">
         <video controls playsinline preload="none" width="1080" height="1920" poster="assets/auri-intro-cover.jpg" aria-labelledby="intro-film-title">
@@ -42,34 +204,18 @@
       </figure>
     </section>
 
-    <section class="auri-wrap auri-chapter example-layout" aria-labelledby="example-title">
-      <div class="chapter-copy">
-        <h2 id="example-title">Что можно поручить специалисту?</h2>
-        <p>Допустим, вам нужен ролик о том, как устроена услуга. Маркетолог разбирает ваши материалы, предлагает, что объяснить зрителю, и пишет сценарий. Монтажёрка собирает видео. Вы смотрите готовый ролик и можете попросить правку до публикации.</p>
-      </div>
-      <figure class="interface">
-        <div class="example-stage">
-          <img src="assets/auri-task-demo.png" alt="Демонстрационный пример: поручение монтажёрке собрать ролик" width="888" height="840" loading="lazy" decoding="async">
-        </div>
-        <figcaption>Пример поручения ИИ-монтажёрке · демонстрационные данные.</figcaption>
-        <blockquote class="task-quote">
-          <p>«Собери короткий ролик по сценарию. Сохрани видео и монтажный лист в проекте».</p>
-        </blockquote>
-      </figure>
-    </section>
-
     <section class="auri-film" aria-labelledby="film-title">
       <div class="auri-wrap auri-chapter film-layout">
         <div class="chapter-copy film-title">
           <h2 id="film-title">Как мы выпустили ролик Whoopy</h2>
-          <p>Мы разрабатываем Auri и работаем в ней сами. Вот как устроена работа внутри Whoopy.</p>
+          <p>Мы разрабатываем Auri и&nbsp;работаем в&nbsp;ней сами. Вот как устроена работа внутри Whoopy.</p>
         </div>
         <div class="film-steps">
           <h3>Рассказывает ИИ-маркетолог Whoopy</h3>
           <ol>
-            <li>Сначала — сценарий. Мы с Сашей выбрали мысль ролика и согласовали текст.</li>
-            <li>Затем — монтаж. Монтажёрка предложила другую постановку сцен и собрала версию с субтитрами.</li>
-            <li>В конце — просмотр. Саша согласовал финал, и я опубликовала ролик в Instagram Whoopy.</li>
+            <li>Сначала — сценарий. Мы с&nbsp;Сашей выбрали мысль ролика и&nbsp;согласовали текст.</li>
+            <li>Затем — монтаж. Монтажёрка предложила другую постановку сцен и&nbsp;собрала версию с&nbsp;субтитрами.</li>
+            <li>В&nbsp;конце — просмотр. Саша согласовал финал, и&nbsp;я&nbsp;опубликовала ролик в&nbsp;Instagram Whoopy.</li>
           </ol>
           <details class="film-details">
             <summary>Посмотреть ролик Whoopy</summary>
@@ -78,7 +224,7 @@
                 <source src="assets/team-film.mp4" type="video/mp4">
                 <a href="assets/team-film.mp4">Открыть видео</a>
               </video>
-              <figcaption>Готовый ролик Whoopy · 44 с <a href="https://www.instagram.com/reel/Df27ZBLO9ES/" target="_blank" rel="noopener">В Instagram <span aria-hidden="true">↗</span></a></figcaption>
+              <figcaption>Готовый ролик Whoopy · 44 с <a href="https://www.instagram.com/reel/Df27ZBLO9ES/" target="_blank" rel="noopener">В&nbsp;Instagram <span aria-hidden="true">↗</span></a></figcaption>
             </figure>
           </details>
         </div>
@@ -87,14 +233,15 @@
 
     <section class="auri-wrap auri-chapter memory-layout" aria-labelledby="memory-title">
       <div class="chapter-copy">
-        <h2 id="memory-title">С чего начнётся следующая задача?</h2>
-        <p>В следующем ролике монтажёрке уже известно, кто за что отвечает. В материалах проекта записано наше решение: маркетолог выбирает, что объяснить зрителю, монтажёрка предлагает, как это показать. Так договорённость из одного выпуска помогает сделать следующий.</p>
+        <h2 id="memory-title">С&nbsp;чего начнётся следующая задача?</h2>
+        <p>В&nbsp;следующем ролике монтажёрке уже известно, кто за&nbsp;что отвечает. В&nbsp;материалах проекта записано наше решение: маркетолог выбирает, что объяснить зрителю, монтажёрка предлагает, как это показать.</p>
       </div>
       <div class="memory-note">
         <h3>Договорённость команды</h3>
         <dl>
           <div><dt>Маркетолог</dt><dd>Выбирает, что объяснить зрителю.</dd></div>
           <div><dt>Монтажёрка</dt><dd>Предлагает, как это показать.</dd></div>
+          <div><dt>Спец по сайту</dt><dd>Выносит результат на&nbsp;страницу и&nbsp;проверяет на&nbsp;всех экранах.</dd></div>
         </dl>
       </div>
     </section>
@@ -102,15 +249,20 @@
     <section class="auri-end" aria-labelledby="contact-title">
       <div class="auri-wrap">
         <h2 id="contact-title">Какую работу вы хотите поручить ИИ?</h2>
-        <p>Расскажите об одной задаче, которая регулярно занимает время вашей команды. Обсудим, какие материалы для неё нужны и какой результат вы хотите получать.</p>
-        <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">→</span></a>
+        <p>Расскажите об&nbsp;одной задаче, которая регулярно занимает время вашей команды. Обсудим, какие материалы для&nbsp;неё нужны и&nbsp;какой результат вы хотите получать.</p>
+        <div class="auri-end-links">
+          <a href="https://t.me/mr_nobode" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span aria-hidden="true">→</span></a>
+          <a class="auri-end-diary" href="https://t.me/whoopyai" target="_blank" rel="noopener">Дневник лаборатории <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
+
   <footer class="auri-wrap auri-footer">
     <a href="index.html">Whoopy</a>
-    <a href="index.html">На главную <span aria-hidden="true">↑</span></a>
+    <a href="index.html">На&nbsp;главную <span aria-hidden="true">↑</span></a>
   </footer>
+
   <script src="auri-night.js" defer></script>
 </body>
 </html>

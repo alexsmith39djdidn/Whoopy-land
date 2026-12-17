@@ -123,8 +123,37 @@
 .channel-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .home-contact {
-  background: radial-gradient(ellipse at 16% 100%, #f5e7f7, transparent 58%);
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  background: none;
   padding-block: clamp(60px, 9vw, 128px);
+}
+
+.home-contact::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: clamp(560px, 68vw, 1120px);
+  height: clamp(300px, 34vw, 540px);
+  border-radius: 50%;
+  left: -14%;
+  bottom: -18%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(187, 119, 207, .24) 0%,
+    rgba(187, 119, 207, .17) 24%,
+    rgba(187, 119, 207, .09) 46%,
+    rgba(187, 119, 207, .03) 64%,
+    rgba(187, 119, 207, 0) 78%
+  );
+  transform: rotate(-8deg);
+}
+
+/* Нижняя граница страницы не должна создавать вертикальный скролл из-за свечения подвала */
+.home-r2 {
+  overflow-y: clip;
 }
 
 .home-contact-copy { max-width: 880px; margin: auto; text-align: center; }
